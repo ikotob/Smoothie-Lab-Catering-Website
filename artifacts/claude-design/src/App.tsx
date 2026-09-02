@@ -1,6 +1,8 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { createQuote } from "@workspace/api-client-react";
 
+const defaultHeroVideo = `${import.meta.env.BASE_URL}videos/Smoothielab_1788379837543.mp4`;
+
 type PackageStep = {
   type: "multi" | "single";
   prompt: string;
@@ -208,19 +210,21 @@ function HeroVideo() {
         acceptFile(event.dataTransfer.files?.[0]);
       }}
     >
-      {videoUrl ? (
-        <video src={videoUrl} autoPlay loop muted playsInline controls aria-label="Uploaded Smoothie Lab event video" />
-      ) : (
-        <div className="video-placeholder">Drop an MP4 hero video here — live blending, fresh fruit, event energy</div>
-      )}
+      <video
+        src={videoUrl ?? defaultHeroVideo}
+        autoPlay
+        loop
+        muted
+        playsInline
+        controls
+        aria-label="Smoothie Lab event video"
+      />
       <div className="hero-scrim" />
-      {!videoUrl && (
-        <button className="play-upload" type="button" onClick={() => inputRef.current?.click()} aria-label="Upload hero video">
-          <span />
-        </button>
-      )}
+      <button className="play-upload" type="button" onClick={() => inputRef.current?.click()} aria-label="Replace hero video">
+        <span />
+      </button>
       <input ref={inputRef} type="file" accept="video/mp4,video/*" onChange={(event) => acceptFile(event.target.files?.[0])} hidden />
-      <div className="hero-badge">{videoUrl ? "Watch us blend live" : "Drop an MP4, or click to upload"}</div>
+      <div className="hero-badge">{videoUrl ? "Watch us blend live" : "Smoothie Lab in motion · click to replace"}</div>
     </div>
   );
 }
