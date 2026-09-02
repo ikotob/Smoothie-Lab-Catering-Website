@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { createQuote } from "@workspace/api-client-react";
 
 const defaultHeroVideo = `${import.meta.env.BASE_URL}videos/Smoothielab_1788379837543.mp4`;
+const heroPoster = `${import.meta.env.BASE_URL}videos/hero-poster.jpg`;
 
 type PackageStep = {
   type: "multi" | "single";
@@ -186,6 +187,7 @@ function Header() {
 
 function HeroVideo() {
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
+  const [videoState, setVideoState] = useState<"loading" | "ready" | "error">("loading");
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -196,12 +198,13 @@ function HeroVideo() {
   const acceptFile = (file?: File) => {
     if (!file || !file.type.startsWith("video/")) return;
     if (videoUrl) URL.revokeObjectURL(videoUrl);
+    setVideoState("loading");
     setVideoUrl(URL.createObjectURL(file));
   };
 
   return (
     <div
-      className={`hero-video ${dragging ? "dragging" : ""}`}
+      className={`hero-video ${dragging ? "dragging" : ""} video-${videoState}`}
       onDragOver={(event) => { event.preventDefault(); setDragging(true); }}
       onDragLeave={() => setDragging(false)}
       onDrop={(event) => {
@@ -212,14 +215,33 @@ function HeroVideo() {
     >
       <video
         src={videoUrl ?? defaultHeroVideo}
+        poster={heroPoster}
         autoPlay
         loop
         muted
         playsInline
         controls
         aria-label="Smoothie Lab event video"
+        onLoadStart={() => setVideoState("loading")}
+        onCanPlay={() => setVideoState("ready")}
+        onError={() => setVideoState("error")}
       />
+      {videoState === "error" && <div className="hero-video-fallback" style={{ backgroundImage: `url(${heroPoster})` }} aria-hidden="true" />}
       <div className="hero-scrim" />
+      {videoState === "loading" && (
+        <div className="hero-video-status" role="status" aria-live="polite">
+          <span className="loading-orb" aria-hidden="true" />
+          <span>Warming up the blend...</span>
+          <small>Fresh footage is on the way.</small>
+        </div>
+      )}
+      {videoState === "error" && (
+        <div className="hero-video-status error" role="alert">
+          <strong>Video took a detour.</strong>
+          <span>The Smoothie Lab is still open for business.</span>
+          <small>Use the replace button to add another clip.</small>
+        </div>
+      )}
       <button className="play-upload" type="button" onClick={() => inputRef.current?.click()} aria-label="Replace hero video">
         <span />
       </button>
