@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { createQuote } from "@workspace/api-client-react";
+import smoothieLabLogo from "../../../attached_assets/SmoothieLab_chest_1788385686637.png";
 import fullExperienceImage from "../../../attached_assets/CDA17F57-539C-4B25-AF7D-06863AAE6908_1788381913462.PNG";
 import blendBarImage from "../../../attached_assets/20B75165-639A-44E3-A19C-5684AD1901FE_1788381913462.PNG";
 import coolersImage from "../../../attached_assets/1F95EF84-4BA8-4F7E-83D4-AC5368761C40_1788381913462.jpg";
@@ -153,9 +154,7 @@ const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ b
 function BrandMark({ compact = false }: { compact?: boolean }) {
   return (
     <a className={`brand-mark ${compact ? "compact" : ""}`} href="#top" aria-label="Smoothie Lab home">
-      <span>SMOOTHIE</span>
-      <strong>LAB</strong>
-      {!compact && <small>Freshly Formulated</small>}
+      <img src={smoothieLabLogo} alt="Smoothie Lab — Freshly Formulated" />
     </a>
   );
 }

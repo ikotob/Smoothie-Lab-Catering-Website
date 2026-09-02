@@ -52,23 +52,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .site-header > .button { justify-self: end; }
 
 .brand-mark {
-  width: 92px;
-  color: var(--gold-500);
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
+  width: 124px;
+  display: block;
   text-decoration: none;
-  font-family: var(--font-display);
-  font-style: italic;
-  line-height: .72;
-  letter-spacing: .05em;
-  text-shadow: 2px 2px 0 var(--orange-500), 3px 3px 0 var(--brown-900);
-  transform: rotate(-2deg);
 }
-.brand-mark span { font-size: 22px; font-weight: 900; }
-.brand-mark strong { font-size: 18px; color: var(--magenta-500); }
-.brand-mark small { margin-top: 7px; color: var(--teal-500); font: 600 6px var(--font-body); text-shadow: none; }
-.brand-mark.compact small { display: none; }
+.brand-mark img { width: 100%; height: auto; display: block; }
 
 .button {
   border: 2px solid var(--brown-900);
@@ -208,9 +196,7 @@ textarea.input { resize: vertical; }
 @media (max-width: 650px) {
   html { scroll-padding-top: 72px; }
   .site-header { min-height: 72px; padding: 12px 18px; }
-  .brand-mark { width: 74px; }
-  .brand-mark span { font-size: 17px; }
-  .brand-mark strong { font-size: 14px; }
+  .brand-mark { width: 96px; }
   .site-header nav { display: none; }
   .site-header > .button { grid-column: 3; }
   .hero-video { height: 58vh; min-height: 420px; }
