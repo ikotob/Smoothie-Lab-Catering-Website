@@ -1,5 +1,8 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { createQuote } from "@workspace/api-client-react";
+import fullExperienceImage from "../../../attached_assets/CDA17F57-539C-4B25-AF7D-06863AAE6908_1788381913462.PNG";
+import blendBarImage from "../../../attached_assets/20B75165-639A-44E3-A19C-5684AD1901FE_1788381913462.PNG";
+import coolersImage from "../../../attached_assets/1F95EF84-4BA8-4F7E-83D4-AC5368761C40_1788381913462.jpg";
 
 const defaultHeroVideo = `${import.meta.env.BASE_URL}videos/Smoothielab_1788379837543.mp4`;
 const heroPoster = `${import.meta.env.BASE_URL}videos/hero-poster.jpg`;
@@ -14,6 +17,8 @@ type PackageStep = {
 type CateringPackage = {
   id: string;
   tone: "magenta" | "green" | "teal";
+  image: string;
+  imageAlt: string;
   tag: string;
   title: string;
   description: string;
@@ -38,6 +43,8 @@ const packages: CateringPackage[] = [
   {
     id: "full-experience",
     tone: "magenta",
+    image: fullExperienceImage,
+    imageAlt: "Fresh pineapple cups topped with colorful branded umbrellas",
     tag: "Most Popular",
     title: "The Full Experience",
     description:
@@ -56,6 +63,8 @@ const packages: CateringPackage[] = [
   {
     id: "blend-bar",
     tone: "green",
+    image: blendBarImage,
+    imageAlt: "Five colorful Smoothie Lab cups ready to serve",
     tag: "Fan Favorite",
     title: "On-Site Blend Bar",
     description:
@@ -74,6 +83,8 @@ const packages: CateringPackage[] = [
   {
     id: "coolers",
     tone: "teal",
+    image: coolersImage,
+    imageAlt: "Bottled Smoothie Lab juices chilling on ice",
     tag: "Low-Lift",
     title: "Grab & Go Coolers",
     description:
@@ -345,10 +356,8 @@ function PackageCard({ cateringPackage, onProceed }: { cateringPackage: Catering
   return (
     <article className="package-card">
       <div className={`package-image ${cateringPackage.id}`}>
+        <img src={cateringPackage.image} alt={cateringPackage.imageAlt} />
         <div className={`badge ${cateringPackage.tone}`}>{cateringPackage.tag}</div>
-        <div className="fruit-art" aria-hidden="true">
-          <span /><span /><span />
-        </div>
       </div>
       <div className="package-body">
         <h3>{cateringPackage.title}</h3>
