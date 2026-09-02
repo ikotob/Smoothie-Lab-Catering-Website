@@ -1,11 +1,7 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
-const rawPort = process.env.PORT;
-if (!rawPort) {
-  throw new Error('PORT environment variable is required.');
-}
-const port = Number(rawPort);
+const port = Number(process.env.PORT || 5173);
 
 export default defineConfig({
   base: process.env.BASE_PATH || '/',
