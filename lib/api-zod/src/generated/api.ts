@@ -18,24 +18,6 @@ export const HealthCheckResponse = zod.object({
 
 
 /**
- * @summary List quote requests
- */
-export const ListQuotesResponseItem = zod.object({
-  "id": zod.int(),
-  "name": zod.string(),
-  "email": zod.email(),
-  "eventDate": zod.string(),
-  "guestCount": zod.int(),
-  "packageName": zod.string(),
-  "selections": zod.array(zod.string()),
-  "eventDetails": zod.string(),
-  "contactByPhone": zod.boolean(),
-  "createdAt": zod.coerce.date()
-})
-export const ListQuotesResponse = zod.array(ListQuotesResponseItem)
-
-
-/**
  * @summary Submit a catering quote request
  */
 

@@ -27,19 +27,6 @@ paths:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
   /quotes:
-    get:
-      operationId: listQuotes
-      tags: [quotes]
-      summary: List quote requests
-      responses:
-        "200":
-          description: Quote requests
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/Quote"
     post:
       operationId: createQuote
       tags: [quotes]

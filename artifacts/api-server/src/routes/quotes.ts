@@ -1,14 +1,8 @@
 import { Router, type IRouter } from "express";
-import { desc } from "drizzle-orm";
 import { db, quotesTable } from "@workspace/db";
-import { CreateQuoteBody, ListQuotesResponse, CreateQuoteResponse } from "@workspace/api-zod";
+import { CreateQuoteBody, CreateQuoteResponse } from "@workspace/api-zod";
 
 const router: IRouter = Router();
-
-router.get("/quotes", async (_req, res): Promise<void> => {
-  const quotes = await db.select().from(quotesTable).orderBy(desc(quotesTable.createdAt));
-  res.json(ListQuotesResponse.parse(quotes));
-});
 
 router.post("/quotes", async (req, res): Promise<void> => {
   const parsed = CreateQuoteBody.safeParse(req.body);
