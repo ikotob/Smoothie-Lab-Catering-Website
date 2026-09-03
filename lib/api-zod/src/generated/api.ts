@@ -51,3 +51,64 @@ export const CreateQuoteResponse = zod.object({
 })
 
 
+/**
+ * @summary List drinks available to order
+ */
+export const GetShopProductsResponseItem = zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "handle": zod.string(),
+  "description": zod.string(),
+  "featuredImage": zod.union([zod.object({
+  "url": zod.url(),
+  "altText": zod.string().nullable()
+}),zod.null()]),
+  "variants": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "availableForSale": zod.boolean(),
+  "price": zod.object({
+  "amount": zod.string(),
+  "currencyCode": zod.string()
+})
+}))
+})
+export const GetShopProductsResponse = zod.array(GetShopProductsResponseItem)
+
+
+/**
+ * @summary Create a Shopify cart and hosted checkout
+ */
+
+export const createShopCheckoutBodyLinesItemQuantityMax = 20;
+
+
+
+export const createShopCheckoutBodyLinesItemAttributesMax = 10;
+
+export const createShopCheckoutBodyLinesMax = 20;
+
+
+export const createShopCheckoutBodyDeliveryInstructionsMax = 500;
+
+
+
+export const CreateShopCheckoutBody = zod.object({
+  "lines": zod.array(zod.object({
+  "merchandiseId": zod.string().min(1),
+  "quantity": zod.int().min(1).max(createShopCheckoutBodyLinesItemQuantityMax),
+  "attributes": zod.array(zod.object({
+  "key": zod.string().min(1),
+  "value": zod.string().min(1)
+})).max(createShopCheckoutBodyLinesItemAttributesMax)
+})).min(1).max(createShopCheckoutBodyLinesMax),
+  "email": zod.email(),
+  "deliveryDate": zod.string().min(1),
+  "deliveryInstructions": zod.string().max(createShopCheckoutBodyDeliveryInstructionsMax)
+})
+
+export const CreateShopCheckoutResponse = zod.object({
+  "checkoutUrl": zod.url()
+})
+
+

@@ -12,6 +12,8 @@ tags:
     description: Health operations
   - name: quotes
     description: Catering quote requests
+  - name: shop
+    description: Smoothie ordering and checkout
 paths:
   /healthz:
     get:
@@ -46,6 +48,56 @@ paths:
                 $ref: "#/components/schemas/Quote"
         "400":
           description: Invalid quote request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /shop/products:
+    get:
+      operationId: getShopProducts
+      tags: [shop]
+      summary: List drinks available to order
+      responses:
+        "200":
+          description: Available Shopify products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ShopProduct"
+        "502":
+          description: Shopify is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /shop/checkout:
+    post:
+      operationId: createShopCheckout
+      tags: [shop]
+      summary: Create a Shopify cart and hosted checkout
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShopCheckoutInput"
+      responses:
+        "201":
+          description: Checkout created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShopCheckout"
+        "400":
+          description: Invalid checkout request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "502":
+          description: Shopify is unavailable
           content:
             application/json:
               schema:
@@ -132,6 +184,105 @@ components:
         - selections
         - eventDetails
         - contactByPhone
+    Money:
+      type: object
+      properties:
+        amount:
+          type: string
+        currencyCode:
+          type: string
+      required: [amount, currencyCode]
+    ShopVariant:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        availableForSale:
+          type: boolean
+        price:
+          $ref: "#/components/schemas/Money"
+      required: [id, title, availableForSale, price]
+    ShopProduct:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        handle:
+          type: string
+        description:
+          type: string
+        featuredImage:
+          anyOf:
+            - type: object
+              properties:
+                url:
+                  type: string
+                  format: uri
+                altText:
+                  type: [string, "null"]
+              required: [url, altText]
+            - type: "null"
+        variants:
+          type: array
+          items:
+            $ref: "#/components/schemas/ShopVariant"
+      required: [id, title, handle, description, featuredImage, variants]
+    ShopCheckoutLineAttribute:
+      type: object
+      properties:
+        key:
+          type: string
+          minLength: 1
+        value:
+          type: string
+          minLength: 1
+      required: [key, value]
+    ShopCheckoutLine:
+      type: object
+      properties:
+        merchandiseId:
+          type: string
+          minLength: 1
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 20
+        attributes:
+          type: array
+          maxItems: 10
+          items:
+            $ref: "#/components/schemas/ShopCheckoutLineAttribute"
+      required: [merchandiseId, quantity, attributes]
+    ShopCheckoutInput:
+      type: object
+      properties:
+        lines:
+          type: array
+          minItems: 1
+          maxItems: 20
+          items:
+            $ref: "#/components/schemas/ShopCheckoutLine"
+        email:
+          type: string
+          format: email
+        deliveryDate:
+          type: string
+          minLength: 1
+        deliveryInstructions:
+          type: string
+          maxLength: 500
+      required: [lines, email, deliveryDate, deliveryInstructions]
+    ShopCheckout:
+      type: object
+      properties:
+        checkoutUrl:
+          type: string
+          format: uri
+      required: [checkoutUrl]
     Error:
       type: object
       properties:

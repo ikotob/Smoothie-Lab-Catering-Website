@@ -23,7 +23,10 @@ import type {
   Error,
   HealthStatus,
   Quote,
-  QuoteInput
+  QuoteInput,
+  ShopCheckout,
+  ShopCheckoutInput,
+  ShopProduct
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -200,5 +203,153 @@ export const useCreateQuote = <TError = ErrorType<Error>,
         TContext
       > => {
       return useMutation(getCreateQuoteMutationOptions(options));
+    }
+
+export const getGetShopProductsUrl = () => {
+
+
+
+
+  return `/api/shop/products`
+}
+
+/**
+ * @summary List drinks available to order
+ */
+export const getShopProducts = async ( options?: Parameters<typeof customFetch>[1]): Promise<ShopProduct[]> => {
+
+  return customFetch<ShopProduct[]>(getGetShopProductsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetShopProductsQueryKey = () => {
+    return [
+    `/api/shop/products`
+    ] as const;
+    }
+
+
+export const getGetShopProductsQueryOptions = <TData = Awaited<ReturnType<typeof getShopProducts>>, TError = ErrorType<Error>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getShopProducts>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetShopProductsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getShopProducts>>> = ({ signal }) => getShopProducts({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getShopProducts>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetShopProductsQueryResult = NonNullable<Awaited<ReturnType<typeof getShopProducts>>>
+export type GetShopProductsQueryError = ErrorType<Error>
+
+
+/**
+ * @summary List drinks available to order
+ */
+
+export function useGetShopProducts<TData = Awaited<ReturnType<typeof getShopProducts>>, TError = ErrorType<Error>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getShopProducts>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetShopProductsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateShopCheckoutUrl = () => {
+
+
+
+
+  return `/api/shop/checkout`
+}
+
+/**
+ * @summary Create a Shopify cart and hosted checkout
+ */
+export const createShopCheckout = async (shopCheckoutInput: ShopCheckoutInput, options?: Parameters<typeof customFetch>[1]): Promise<ShopCheckout> => {
+
+  return customFetch<ShopCheckout>(getCreateShopCheckoutUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(shopCheckoutInput)
+  }
+);}
+
+
+
+
+
+export const getCreateShopCheckoutMutationOptions = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createShopCheckout>>, TError,{data: BodyType<ShopCheckoutInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createShopCheckout>>, TError,{data: BodyType<ShopCheckoutInput>}, TContext> => {
+
+const mutationKey = ['createShopCheckout'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createShopCheckout>>, {data: BodyType<ShopCheckoutInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createShopCheckout(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateShopCheckoutMutationResult = NonNullable<Awaited<ReturnType<typeof createShopCheckout>>>
+    export type CreateShopCheckoutMutationBody = BodyType<ShopCheckoutInput>
+    export type CreateShopCheckoutMutationError = ErrorType<Error>
+
+    /**
+ * @summary Create a Shopify cart and hosted checkout
+ */
+export const useCreateShopCheckout = <TError = ErrorType<Error>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createShopCheckout>>, TError,{data: BodyType<ShopCheckoutInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createShopCheckout>>,
+        TError,
+        {data: BodyType<ShopCheckoutInput>},
+        TContext
+      > => {
+      return useMutation(getCreateShopCheckoutMutationOptions(options));
     }
 

@@ -37,6 +37,69 @@ export interface QuoteInput {
   contactByPhone: boolean;
 }
 
+export interface Money {
+  amount: string;
+  currencyCode: string;
+}
+
+export interface ShopVariant {
+  id: string;
+  title: string;
+  availableForSale: boolean;
+  price: Money;
+}
+
+export type ShopProductFeaturedImage = {
+  url: string;
+  /** @nullable */
+  altText: string | null;
+} | null;
+
+export interface ShopProduct {
+  id: string;
+  title: string;
+  handle: string;
+  description: string;
+  featuredImage: ShopProductFeaturedImage;
+  variants: ShopVariant[];
+}
+
+export interface ShopCheckoutLineAttribute {
+  /** @minLength 1 */
+  key: string;
+  /** @minLength 1 */
+  value: string;
+}
+
+export interface ShopCheckoutLine {
+  /** @minLength 1 */
+  merchandiseId: string;
+  /**
+     * @minimum 1
+     * @maximum 20
+     */
+  quantity: number;
+  /** @maxItems 10 */
+  attributes: ShopCheckoutLineAttribute[];
+}
+
+export interface ShopCheckoutInput {
+  /**
+     * @minItems 1
+     * @maxItems 20
+     */
+  lines: ShopCheckoutLine[];
+  email: string;
+  /** @minLength 1 */
+  deliveryDate: string;
+  /** @maxLength 500 */
+  deliveryInstructions: string;
+}
+
+export interface ShopCheckout {
+  checkoutUrl: string;
+}
+
 export interface Error {
   error: string;
 }

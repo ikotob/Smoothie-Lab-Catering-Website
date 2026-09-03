@@ -8,5 +8,13 @@
 
 export * from './error';
 export * from './healthStatus';
+export * from './money';
 export * from './quote';
 export * from './quoteInput';
+export * from './shopCheckout';
+export * from './shopCheckoutInput';
+export * from './shopCheckoutLine';
+export * from './shopCheckoutLineAttribute';
+export * from './shopProduct';
+export * from './shopProductFeaturedImage';
+export * from './shopVariant';
