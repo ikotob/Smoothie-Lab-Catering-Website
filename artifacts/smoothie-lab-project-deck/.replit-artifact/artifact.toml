@@ -1,0 +1,28 @@
+kind = "slides"
+previewPath = "/smoothie-lab-project-deck/"
+title = "Smoothie Lab Project Deck"
+description = "A six-slide stakeholder overview of the Smoothie Lab catering and delivery product, its customer journeys, Shopify commerce architecture, verification status, deployment resolution, and final launch steps."
+version = "1.0.0"
+id = "artifacts/smoothie-lab-project-deck"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/smoothie-lab-project-deck/" ]
+localPort = 19612
+
+[services.development]
+run = "pnpm --filter @workspace/smoothie-lab-project-deck run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/smoothie-lab-project-deck", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/smoothie-lab-project-deck/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19612"
+BASE_PATH = "/smoothie-lab-project-deck/"

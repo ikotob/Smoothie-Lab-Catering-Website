@@ -1,0 +1,8 @@
+[
+  {"id":"4d70c979-12a2-4f44-a4e9-d71f620f5141","position":1,"filepath":"src/pages/slides/Cover.tsx","title":"Smoothie Lab Catering","description":"Project overview cover","speakerNotes":""},
+  {"id":"5981ecf2-6891-4a17-847f-5783ae1c82a5","position":2,"filepath":"src/pages/slides/Journeys.tsx","title":"One brand. Two customer journeys.","description":"Catering and delivery experiences","speakerNotes":""},
+  {"id":"7386b08b-c3ae-44d0-bff4-6c9041199719","position":3,"filepath":"src/pages/slides/Ordering.tsx","title":"Ordering that feels made to order","description":"Shopify customization and checkout","speakerNotes":""},
+  {"id":"e53d4c9e-7153-46de-828d-560243f2ea41","position":4,"filepath":"src/pages/slides/Architecture.tsx","title":"A practical commerce architecture","description":"Frontend, API, database, and Shopify","speakerNotes":""},
+  {"id":"53e46bf5-939d-434b-b596-b6967db4d4d7","position":5,"filepath":"src/pages/slides/Verified.tsx","title":"Built and verified end to end","description":"Implementation proof points","speakerNotes":""},
+  {"id":"52f02115-f26f-4874-af3c-788cfe5a61a1","position":6,"filepath":"src/pages/slides/Launch.tsx","title":"Ready for the final launch steps","description":"Deployment resolution and next steps","speakerNotes":""}
+]
