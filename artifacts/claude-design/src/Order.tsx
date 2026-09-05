@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { useGetShopProducts, useCreateShopCheckout, ShopProduct, ShopVariant } from "@workspace/api-client-react";
 import { useCart, CartItem } from "./useCart";
 import { Button } from "./Shared";
-import fallbackImage from "../../../attached_assets/20B75165-639A-44E3-A19C-5684AD1901FE_1788381913462.PNG";
+
+const fallbackImage = `${import.meta.env.BASE_URL}images/blend-bar.webp`;
 
 export default function Order() {
   const { data: products, isLoading, isError } = useGetShopProducts();
@@ -29,7 +30,7 @@ export default function Order() {
             {products.map(product => (
               <div key={product.id} className="product-card" onClick={() => setSelectedProduct(product)}>
                 <div className="product-image">
-                  <img src={product.featuredImage?.url || fallbackImage} alt={product.featuredImage?.altText || product.title} />
+                  <img src={product.featuredImage?.url || fallbackImage} alt={product.featuredImage?.altText || product.title} width="800" height="800" loading="lazy" decoding="async" />
                 </div>
                 <div className="product-info">
                   <h3 className="product-title">{product.title}</h3>

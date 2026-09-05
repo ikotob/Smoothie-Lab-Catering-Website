@@ -1,11 +1,11 @@
-import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import { createQuote } from "@workspace/api-client-react";
 import { Button } from "./Shared";
-import fullExperienceImage from "../../../attached_assets/CDA17F57-539C-4B25-AF7D-06863AAE6908_1788381913462.PNG";
-import blendBarImage from "../../../attached_assets/20B75165-639A-44E3-A19C-5684AD1901FE_1788381913462.PNG";
-import coolersImage from "../../../attached_assets/1F95EF84-4BA8-4F7E-83D4-AC5368761C40_1788381913462.jpg";
 
-const defaultHeroVideo = `${import.meta.env.BASE_URL}videos/Smoothielab_1788379837543.mp4`;
+const fullExperienceImage = `${import.meta.env.BASE_URL}images/full-experience.webp`;
+const blendBarImage = `${import.meta.env.BASE_URL}images/blend-bar.webp`;
+const coolersImage = `${import.meta.env.BASE_URL}images/grab-go-coolers.webp`;
+const defaultHeroVideo = `${import.meta.env.BASE_URL}videos/smoothie-lab-event-optimized.mp4`;
 const heroPoster = `${import.meta.env.BASE_URL}videos/hero-poster.jpg`;
 
 type PackageStep = {
@@ -152,67 +152,38 @@ const faqs = [
 const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
 function HeroVideo() {
-  const [videoUrl, setVideoUrl] = useState<string | null>(null);
-  const [videoState, setVideoState] = useState<"loading" | "ready" | "error">("loading");
-  const [dragging, setDragging] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => () => {
-    if (videoUrl) URL.revokeObjectURL(videoUrl);
-  }, [videoUrl]);
-
-  const acceptFile = (file?: File) => {
-    if (!file || !file.type.startsWith("video/")) return;
-    if (videoUrl) URL.revokeObjectURL(videoUrl);
-    setVideoState("loading");
-    setVideoUrl(URL.createObjectURL(file));
-  };
+  const [playing, setPlaying] = useState(false);
 
   return (
-    <div
-      className={`hero-video ${dragging ? "dragging" : ""} video-${videoState}`}
-      onDragOver={(event) => { event.preventDefault(); setDragging(true); }}
-      onDragLeave={() => setDragging(false)}
-      onDrop={(event) => {
-        event.preventDefault();
-        setDragging(false);
-        acceptFile(event.dataTransfer.files?.[0]);
-      }}
-    >
-      <video
-        src={videoUrl ?? defaultHeroVideo}
-        poster={heroPoster}
-        autoPlay
-        loop
-        muted
-        playsInline
-        controls
-        aria-label="Smoothie Lab event video"
-        onLoadStart={() => setVideoState("loading")}
-        onCanPlay={() => setVideoState("ready")}
-        onError={() => setVideoState("error")}
-      />
-      {videoState === "error" && <div className="hero-video-fallback" style={{ backgroundImage: `url(${heroPoster})` }} aria-hidden="true" />}
+    <div className="hero-video">
+      {playing ? (
+        <video
+          src={defaultHeroVideo}
+          poster={heroPoster}
+          autoPlay
+          loop
+          muted
+          playsInline
+          controls
+          preload="metadata"
+          aria-label="Smoothie Lab catering event video"
+        />
+      ) : (
+        <img
+          className="hero-poster"
+          src={heroPoster}
+          alt="Smoothie Lab catering setup with fresh smoothies"
+          width="1920"
+          height="1080"
+        />
+      )}
       <div className="hero-scrim" />
-      {videoState === "loading" && (
-        <div className="hero-video-status" role="status" aria-live="polite">
-          <span className="loading-orb" aria-hidden="true" />
-          <span>Warming up the blend...</span>
-          <small>Fresh footage is on the way.</small>
-        </div>
+      {!playing && (
+        <button className="hero-video-toggle" type="button" onClick={() => setPlaying(true)}>
+          <span aria-hidden="true">▶</span>
+          Play event reel
+        </button>
       )}
-      {videoState === "error" && (
-        <div className="hero-video-status error" role="alert">
-          <strong>Video took a detour.</strong>
-          <span>The Smoothie Lab is still open for business.</span>
-          <small>Use the replace button to add another clip.</small>
-        </div>
-      )}
-      <button className="play-upload" type="button" onClick={() => inputRef.current?.click()} aria-label="Replace hero video">
-        <span />
-      </button>
-      <input ref={inputRef} type="file" accept="video/mp4,video/*" onChange={(event) => acceptFile(event.target.files?.[0])} hidden />
-      <div className="hero-badge">{videoUrl ? "Watch us blend live" : "Smoothie Lab in motion · click to replace"}</div>
     </div>
   );
 }
@@ -311,7 +282,7 @@ function PackageCard({ cateringPackage, onProceed }: { cateringPackage: Catering
   return (
     <article className="package-card">
       <div className={`package-image ${cateringPackage.id}`}>
-        <img src={cateringPackage.image} alt={cateringPackage.imageAlt} />
+        <img src={cateringPackage.image} alt={cateringPackage.imageAlt} width="900" height="900" loading="lazy" decoding="async" />
         <div className={`badge ${cateringPackage.tone}`}>{cateringPackage.tag}</div>
       </div>
       <div className="package-body">

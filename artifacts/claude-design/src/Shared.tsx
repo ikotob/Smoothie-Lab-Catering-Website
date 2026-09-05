@@ -15,7 +15,7 @@ export function BrandMark({ compact = false }: { compact?: boolean }) {
       }}
       aria-label="Smoothie Lab home"
     >
-      <img src={smoothieLabLogo} alt="Smoothie Lab — Freshly Formulated" />
+      <img src={smoothieLabLogo} alt="Smoothie Lab — Freshly Formulated" width="755" height="323" decoding="async" />
     </a>
   );
 }
