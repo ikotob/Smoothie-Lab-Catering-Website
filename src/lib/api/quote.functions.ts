@@ -31,7 +31,14 @@ export const submitQuoteRequest = createServerFn({ method: "POST" })
   .validator(quoteInput)
   .handler(async ({ data }) => {
     // Save first — once this succeeds the lead is safe, whatever happens to email.
-    const id = await saveQuote(data);
+    let id: number;
+    try {
+      id = await saveQuote(data);
+    } catch (err) {
+      // The customer sees an error (and our email address) — log why, loudly.
+      console.error("QUOTE NOT SAVED — database error", err, { email: data.email });
+      throw err;
+    }
     // Best effort; a failure is recorded and retried by the scheduled job.
     await sendQuoteEmail(id);
     return { ok: true as const, id };

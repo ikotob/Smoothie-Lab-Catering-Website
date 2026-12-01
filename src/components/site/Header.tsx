@@ -1,5 +1,6 @@
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 
+import { ORDERING_ENABLED } from "../../site-meta";
 import { Button } from "./ui";
 
 function scrollToId(id: string) {
@@ -31,15 +32,17 @@ export function Header() {
         <a href="/#packages" onClick={goToSection("packages")}>
           Packages
         </a>
-        <a href="/#testimonials" onClick={goToSection("testimonials")} className="sl-hide-sm">
+        <a href="/#testimonials" onClick={goToSection("testimonials")} className={ORDERING_ENABLED ? "sl-hide-sm" : undefined}>
           Reviews
         </a>
-        <a href="/#faq" onClick={goToSection("faq")} className="sl-hide-sm">
+        <a href="/#faq" onClick={goToSection("faq")} className={ORDERING_ENABLED ? "sl-hide-sm" : undefined}>
           FAQ
         </a>
-        <Link to="/order" className="sl-header-order" activeProps={{ "aria-current": "page" }}>
-          Order Drinks
-        </Link>
+        {ORDERING_ENABLED && (
+          <Link to="/order" className="sl-header-order" activeProps={{ "aria-current": "page" }}>
+            Order Drinks
+          </Link>
+        )}
       </nav>
       <Button variant="on-canopy" size="sm" onClick={() => (onHome ? scrollToId("quote-form") : void navigate({ to: "/", hash: "quote-form" }))}>
         Get a Quote

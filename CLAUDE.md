@@ -51,6 +51,19 @@ React 19 + TanStack Start (server-rendered) + Vite, deployed as one Cloudflare W
 - `migrations/` — D1 SQL migrations. Keep them additive (production data lives there).
 - `public/assets/` — images/video, served as static files.
 
+## Online ordering is switched OFF (on purpose)
+
+The Order page + Shopify checkout are fully built but disabled: `ORDERING_ENABLED = false`
+in `src/site-meta.ts` hides the header link, redirects `/order` → `/`, and drops it from the
+sitemap. The owner is holding off on selling online. To launch it:
+1. Shopify admin → install the **Headless** sales channel → create a storefront → copy its
+   **public** Storefront API token; publish the drink products to that Headless channel.
+2. Set `SHOPIFY_STORE_DOMAIN` (`xxx.myshopify.com`) in `wrangler.jsonc` and
+   `npx wrangler secret put SHOPIFY_STOREFRONT_TOKEN` (+ same in `.dev.vars` for local).
+3. Flip `ORDERING_ENABLED` to `true`, test locally, `npm run deploy`.
+Note: the Shopify store connected to Claude's Shopify connector is a *different* store
+("GlowPup") — don't use it for this site.
+
 ## How the quote form works (important)
 
 1. Browser validates (required date ≥ today, guest count ≥ 1, phone required if
@@ -78,3 +91,6 @@ To see quotes: `npx wrangler d1 execute smoothie-lab-db --remote --command "SELE
 - Shopify product descriptions/prices come live from Shopify; drink customization options
   (liquid base, sweetness, boosts) are hard-coded in `src/components/order/Order.tsx`.
 - `@cloudflare/workers-types` major version must match what `wrangler` expects (peer dep).
+- The local database copy is keyed by `database_id`; if that ever changes, rerun
+  `npm run db:migrate:local` (symptom: "D1_ERROR: no such table" locally).
+- Production D1: `smoothie-lab-db`, id `825a223d-a788-4f9b-be09-769feada61ef`.

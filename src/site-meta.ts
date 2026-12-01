@@ -3,6 +3,11 @@
 // og:image / canonical URLs). Until then link previews use relative paths.
 export const SITE_URL = "";
 
+// Online drink ordering (the /order page + Shopify checkout) is fully built
+// but switched OFF until the business is ready to sell online. To turn it on:
+// set this to true, set the Shopify settings (see CLAUDE.md), and redeploy.
+export const ORDERING_ENABLED = false;
+
 export const SITE_META = {
   home: {
     title: "Smoothie Catering for Events | Smoothie Lab",

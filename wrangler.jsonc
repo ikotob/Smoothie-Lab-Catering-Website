@@ -7,13 +7,12 @@
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
 
-  // Quote requests are stored here. `database_id` is filled in after
-  // `wrangler d1 create smoothie-lab-db` (see CLAUDE.md → Deploying).
+  // Quote requests are stored here (production database on Cloudflare).
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "smoothie-lab-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "825a223d-a788-4f9b-be09-769feada61ef",
       "migrations_dir": "migrations"
     }
   ],
