@@ -88,7 +88,9 @@ To see quotes: `npx wrangler d1 execute smoothie-lab-db --remote --command "SELE
 - Fonts (Anton, Poppins) load via `<link>` tags in `__root.tsx`, NOT a CSS `@import`
   (Vite's CSS bundling silently drops a nested Google Fonts `@import`).
 - Horizontal page padding uses `var(--section-px)` (48px desktop → 18px phone); keep using it.
-- Keep media small: hero video is ~1.2 MB (720p). Re-encode large media with ffmpeg before adding.
+- Hero video: `hero-1080.mp4` (desktop, 1920x1080, ~4.3 MB) + `hero-mobile.mp4` (phones ≤720px,
+  centre crop 864x1080, ~2.3 MB), both from the owner's original `Downloads\Smoothielab.mp4`
+  via ffmpeg `-an -c:v libx264 -preset slow -crf 24 -movflags +faststart`. Keep media small.
   Cloudflare's static asset limit is 25 MiB per file.
 - Shopify product descriptions/prices come live from Shopify; drink customization options
   (liquid base, sweetness, boosts) are hard-coded in `src/components/order/Order.tsx`.

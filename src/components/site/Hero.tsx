@@ -1,4 +1,4 @@
-import { Badge, Button } from "./ui";
+import { Button } from "./ui";
 
 function scrollToId(id: string) {
   if (typeof document === "undefined") return;
@@ -8,8 +8,9 @@ function scrollToId(id: string) {
 function HeroMedia() {
   return (
     <div className="sl-hero-media">
+      {/* Phones get a centre-cropped vertical cut (sharper in the tall box, smaller
+          file); everything else gets full 1080p. The browser picks the first match. */}
       <video
-        src="/assets/hero-video.mp4"
         poster="/assets/hero-poster.jpg"
         autoPlay
         muted
@@ -18,7 +19,10 @@ function HeroMedia() {
         preload="auto"
         aria-label="Smoothie Lab live blending at an event"
         style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-      />
+      >
+        <source src="/assets/hero-mobile.mp4" type="video/mp4" media="(max-width: 720px)" />
+        <source src="/assets/hero-1080.mp4" type="video/mp4" />
+      </video>
       <div
         style={{
           position: "absolute",
@@ -28,9 +32,6 @@ function HeroMedia() {
           pointerEvents: "none",
         }}
       />
-      <div style={{ position: "absolute", bottom: 20, left: "50%", transform: "translateX(-50%)" }}>
-        <Badge tone="gold">Watch us blend live</Badge>
-      </div>
     </div>
   );
 }
