@@ -25,6 +25,8 @@ export type PackageDef = {
   title: string;
   desc: string;
   features: string[];
+  /** Starting price + minimum, shown under the features. */
+  price: string;
   steps: Step[];
 };
 
@@ -34,15 +36,16 @@ export const PACKAGES: PackageDef[] = [
     tone: "magenta",
     image: "/assets/full-experience.webp",
     imageAlt: "Fresh pineapple cups topped with colorful branded umbrellas",
-    tag: "Most Popular",
+    tag: "Premium",
     title: "The Full Experience",
-    desc: "Our signature setup: whole pineapples and watermelons cored table-side, topped with your custom-branded umbrellas, plus branded coconuts on offer. It's a show and a snack.",
+    desc: "Our showpiece. Whole pineapples and mini watermelons carved and blended live in front of your guests, then served right back in the fruit.",
     features: [
-      "Live pineapple & watermelon coring",
-      "Custom-branded umbrellas",
-      "Branded coconuts",
-      "Best for weddings, brand activations, festivals",
+      "Served in a whole pineapple or mini watermelon",
+      "Live carving attendant and styled display",
+      "Optional custom toppers with your logo or names",
+      "Best for weddings, galas and VIP moments",
     ],
+    price: "From $1,070 · 50-guest minimum",
     steps: [
       { type: "multi", prompt: "Which fruits would you like included?", options: ["Pineapple", "Watermelon", "Coconut"] },
       { type: "single", prompt: "Umbrella & coconut branding?", options: ["Custom branded", "No branding"] },
@@ -54,14 +57,15 @@ export const PACKAGES: PackageDef[] = [
     image: "/assets/blend-bar.webp",
     imageAlt: "Five colorful Smoothie Lab cups ready to serve",
     tag: "Fan Favorite",
-    title: "On-Site Blend Bar",
-    desc: "Our team sets up shop and blends smoothies to order, right in front of your guests. Real fruit, real fast — no pre-batching.",
+    title: "The Formula Bar",
+    desc: "Our team sets up shop and blends smoothies to order, right in front of your guests. Real fruit, real fast.",
     features: [
       "Blended fresh, to order",
       "Full staff + equipment on site",
       "Custom flavor menu available",
       "Best for corporate events, parties",
     ],
+    price: "From $650 · up to 300 guests",
     steps: [
       { type: "multi", prompt: "Which flavors would you like?", options: FLAVOR_OPTIONS, allowCustomText: true },
       { type: "single", prompt: "Which cups should we use?", options: CUP_OPTIONS },
@@ -74,13 +78,14 @@ export const PACKAGES: PackageDef[] = [
     imageAlt: "Bottled Smoothie Lab juices chilling on ice",
     tag: "Low-Lift",
     title: "Grab & Go Coolers",
-    desc: "We bottle it, chill it, and drop it off. No staff, no setup — just cold, fresh juice ready whenever your guests are.",
+    desc: "12oz labelled bottles of smoothies and cold-pressed juice, delivered chilled and ready to hand out. Our simplest, most affordable option.",
     features: [
-      "Bottled juice, delivered cold",
-      "No on-site staff required",
-      "Great for offices, small gatherings",
-      "Best for budget or self-serve events",
+      "Any juice or smoothie on the menu",
+      "Add a host on site to serve and clean up",
+      "Recurring office programs available",
+      "Best for meetings, offices and conferences",
     ],
+    price: "From $8.25/bottle · 30-bottle minimum",
     steps: [
       { type: "multi", prompt: "Which flavors would you like?", options: FLAVOR_OPTIONS, allowCustomText: true },
       { type: "single", prompt: "Which cups/bottles should we use?", options: CUP_OPTIONS },

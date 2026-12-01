@@ -7,7 +7,7 @@ const FAQS = [
   },
   {
     q: "What is the minimum guest count?",
-    a: "The Full Experience and On-Site Blend Bar packages are best for 40+ guests. Grab & Go Coolers have no minimum — great for small offices or gatherings.",
+    a: "The Full Experience and Formula Bar packages are best for 40+ guests. Grab & Go Coolers have no minimum — great for small offices or gatherings.",
   },
   {
     q: "Do you travel outside the city?",
@@ -19,7 +19,7 @@ const FAQS = [
   },
   {
     q: "What do you need from us on-site?",
-    a: "For the Full Experience and Blend Bar, we just need a 10x10 ft space and access to power. Grab & Go Coolers need nothing from you — we drop off and pick up empty coolers after.",
+    a: "For the Full Experience and Formula Bar, we just need a 10x10 ft space and access to power. Grab & Go Coolers need nothing from you — we drop off and pick up empty coolers after.",
   },
 ];
 
@@ -37,6 +37,7 @@ function FAQItem({
       <button
         type="button"
         onClick={onToggle}
+        aria-expanded={open}
         style={{
           width: "100%",
           display: "flex",
@@ -53,15 +54,34 @@ function FAQItem({
       >
         {item.q}
         <span
+          aria-hidden="true"
           style={{
-            fontSize: 20,
-            color: "var(--action-primary)",
-            fontWeight: 800,
-            transform: open ? "rotate(45deg)" : "none",
-            transition: "transform var(--duration-base) var(--ease-standard)",
+            flexShrink: 0,
+            width: 32,
+            height: 32,
+            marginLeft: 16,
+            borderRadius: "50%",
+            border: "2px solid var(--green-700)",
+            background: open ? "var(--green-700)" : "transparent",
+            color: open ? "var(--cream-50)" : "var(--green-700)",
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            transition: "background var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard)",
           }}
         >
-          +
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 14 14"
+            fill="none"
+            style={{
+              transform: open ? "rotate(180deg)" : "none",
+              transition: "transform var(--duration-base) var(--ease-standard)",
+            }}
+          >
+            <path d="M2 5L7 10L12 5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </span>
       </button>
       {open && (

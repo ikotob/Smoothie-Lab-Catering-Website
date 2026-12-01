@@ -171,6 +171,7 @@ function PackageCard({
             </li>
           ))}
         </ul>
+        <p style={{ margin: "0 0 18px", font: "800 17px var(--font-body)", color: "var(--green-700)" }}>{pkg.price}</p>
         <Button variant="secondary" onClick={() => setDialogOpen(true)}>
           Request This Package
         </Button>
@@ -194,7 +195,7 @@ export function Packages({ onProceed }: { onProceed: (title: string, selections:
       <div style={{ textAlign: "center", marginBottom: 48 }}>
         <h2 style={{ font: "var(--text-title-1)", color: "var(--text-body)", margin: "0 0 8px" }}>Pick your package</h2>
         <p style={{ font: "var(--text-body-font)", color: "var(--text-muted)", margin: 0 }}>
-          Every package is built fresh — mix, match, or ask us to customize.
+          Every package is built fresh. Mix, match, or ask us to customize.
         </p>
       </div>
       <div
@@ -210,6 +211,17 @@ export function Packages({ onProceed }: { onProceed: (title: string, selections:
           <PackageCard key={pkg.id} pkg={pkg} onProceed={onProceed} />
         ))}
       </div>
+      <p
+        style={{
+          maxWidth: 1200,
+          margin: "24px auto 0",
+          textAlign: "center",
+          font: "400 13px var(--font-body)",
+          color: "var(--text-muted)",
+        }}
+      >
+        Prices before HST. Final quote depends on guest count, venue and date.
+      </p>
     </section>
   );
 }

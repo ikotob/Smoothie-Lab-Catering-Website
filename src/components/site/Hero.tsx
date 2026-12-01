@@ -66,8 +66,9 @@ export function Hero() {
             lineHeight: 1.6,
           }}
         >
-          From branded coconuts to on-site blending, we cater weddings, corporate events, and
-          festivals with fresh, real-fruit smoothies and juice — no syrups, no shortcuts.
+          Whole pineapples carved and blended live, a staffed smoothie bar, or chilled bottles
+          dropped off ready to serve. Real fruit and no refined sugar, for weddings, corporate
+          events and private parties across the GTA.
         </p>
         <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
           <Button variant="primary" size="lg" onClick={() => scrollToId("packages")}>
