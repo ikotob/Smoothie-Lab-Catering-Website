@@ -7,6 +7,11 @@
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
 
+  // Live at https://smoothie-lab-catering.smoothie-lab-catering.workers.dev
+  // (until a custom domain is added). No per-version public preview URLs.
+  "workers_dev": true,
+  "preview_urls": false,
+
   // Quote requests are stored here (production database on Cloudflare).
   "d1_databases": [
     {
