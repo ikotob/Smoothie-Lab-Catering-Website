@@ -8,6 +8,11 @@ export const SITE_URL = "";
 // set this to true, set the Shopify settings (see CLAUDE.md), and redeploy.
 export const ORDERING_ENABLED = false;
 
+// Public contact details (footer + quote form).
+export const CONTACT_EMAIL = "smoothielab24@gmail.com";
+export const INSTAGRAM_HANDLE = "@smoothielab.ca";
+export const INSTAGRAM_URL = "https://www.instagram.com/smoothielab.ca/";
+
 export const SITE_META = {
   home: {
     title: "Smoothie Catering for Events | Smoothie Lab",

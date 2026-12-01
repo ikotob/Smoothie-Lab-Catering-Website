@@ -2,6 +2,7 @@ import * as React from "react";
 import { Input, Checkbox, Radio, Button, Tag, TextArea } from "./ui";
 import { submitQuoteRequest } from "../../lib/api/quote.functions";
 import { PACKAGE_OPTION_GROUPS, NOT_SURE_OPTION, CUSTOM_FLAVOR_OPTION, type Step } from "./packages-data";
+import { CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from "../../site-meta";
 
 const PACKAGE_GROUPS = [...PACKAGE_OPTION_GROUPS, { id: "not-sure", title: NOT_SURE_OPTION, steps: [] as Step[] }];
 
@@ -364,7 +365,7 @@ export function QuoteForm({ prefill }: { prefill: QuotePrefill }) {
     } catch (err) {
       setError(
         validationMessage(err) ??
-          "Something went wrong sending your request. Please try again in a moment, or email us at smoothielab24@gmail.com.",
+          `Something went wrong sending your request. Please try again in a moment, or email us at ${CONTACT_EMAIL}.`,
       );
     } finally {
       setSubmitting(false);
@@ -396,16 +397,24 @@ export function QuoteForm({ prefill }: { prefill: QuotePrefill }) {
         <h2 style={{ font: "var(--text-title-1)", color: "var(--text-body)", margin: "0 0 8px", textAlign: "center" }}>
           Request a quote
         </h2>
-        <p style={{ font: "var(--text-body-font)", color: "var(--text-muted)", margin: "0 0 32px", textAlign: "center" }}>
-          Tell us about your event and we'll get back to you within 1 business day.
+        <p style={{ font: "var(--text-body-font)", color: "var(--text-muted)", margin: "0 0 8px", textAlign: "center" }}>
+          Tell us about your event and we'll send your quote within 48 hours.
+        </p>
+        <p style={{ font: "400 14px/1.5 var(--font-body)", color: "var(--text-muted)", margin: "0 0 32px", textAlign: "center" }}>
+          Prefer to reach out directly? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or message us on
+          Instagram{" "}
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+            {INSTAGRAM_HANDLE}
+          </a>
+          .
         </p>
 
         {submitted ? (
           <div style={{ textAlign: "center", padding: "32px 0" }}>
             <div style={{ font: "700 22px var(--font-body)", color: "var(--green-700)", marginBottom: 8 }}>Thanks!</div>
             <p style={{ font: "var(--text-body-font)", color: "var(--text-muted)", margin: "0 0 24px" }}>
-              We've got your request and will get back to you within 1 business day
-              {contactByPhone ? " by phone" : ""}.
+              We've got your request and will get back to you{contactByPhone ? " by phone" : ""} with your quote
+              within 48 hours.
             </p>
             <Button variant="ghost" size="sm" onClick={resetForm}>
               Send another request
