@@ -1,1 +1,0 @@
-- [Shopify inventory API changes](shopify-inventory-api.md) — introspect the live Admin schema before catalog writes; recent inventory mutations have stricter idempotency inputs.

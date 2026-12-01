@@ -1,0 +1,80 @@
+# Smoothie Lab Catering — website
+
+Marketing + ordering site for Smoothie Lab Catering (smoothie/juice event catering).
+Hosted on **Cloudflare Workers** (free plan), database is **Cloudflare D1**.
+
+History: originally two separate builds. The design came from a Higgsfield build;
+the features (Order page / Shopify cart, stricter quote form, HTML email) came from a
+Replit build. Both were merged here on the `cloudflare-site` branch (Dec 2026). The old
+Replit code is still on `main`'s history, untouched.
+
+## Commands
+
+```sh
+npm install                 # first time (npm ≥11 needs esbuild/workerd approved — already in package.json "allowScripts")
+npm run db:migrate:local    # create/update the local database
+npm run dev                 # http://localhost:5173 — runs in Cloudflare's real runtime (workerd), local D1
+npm run typecheck
+npm run build
+npm run deploy              # build + `wrangler deploy` (needs `npx wrangler login` once)
+npm run db:migrate:remote   # apply new migrations to the production database
+```
+
+Local secrets go in `.dev.vars` (git-ignored; copy `.dev.vars.example`).
+Production secrets: `npx wrangler secret put RESEND_API_KEY` / `SHOPIFY_STOREFRONT_TOKEN`.
+`SHOPIFY_STORE_DOMAIN` (e.g. `xxx.myshopify.com`) is a plain var in `wrangler.jsonc`.
+
+Manually trigger the email-retry cron while `npm run dev` runs:
+`curl "http://localhost:5173/cdn-cgi/handler/scheduled?cron=*/15+*+*+*+*"`
+
+## Stack & layout
+
+React 19 + TanStack Start (server-rendered) + Vite, deployed as one Cloudflare Worker.
+
+- `src/server.ts` — **the Worker entry** (`wrangler.jsonc` `main`). Wraps TanStack's
+  handler with security headers + friendly 500 page, and exports `scheduled()` (cron).
+  Do not set `tanstackStart({ server: { entry } })` — that would make TanStack's
+  server-entry resolve back to this file (circular).
+- `src/start.ts` — request middleware: error page + CSRF protection for server functions.
+- `src/routes/` — `index.tsx` (home), `order.tsx` (Shopify menu, loaded server-side),
+  `robots[.]txt.ts`, `sitemap[.]xml.ts`, `__root.tsx` (head/fonts/404/error).
+- `src/components/site/` — homepage sections + `ui.tsx` (design-system primitives:
+  Button, Badge, Dialog, Checkbox, Radio, Input, TextArea, Tag).
+  `packages-data.ts` is the single catalog used by both the package dialogs and the quote form.
+- `src/components/order/` — Order page (menu, drink builder dialog, cart panel) + `useCart` (localStorage).
+- `src/lib/api/*.functions.ts` — TanStack server functions called from the browser (zod-validated).
+- `src/lib/*.server.ts` — server-only logic: `quotes.server.ts` (D1 + Resend email + retry),
+  `shop.server.ts` (Shopify Storefront API), `bindings.server.ts` (env access).
+- `src/styles.css` — brand tokens (colors, type, spacing) + the few CSS classes that need
+  media queries. Components mostly use inline styles referencing these CSS variables.
+- `src/site-meta.ts` — page titles/descriptions; set `SITE_URL` once there's a real domain.
+- `migrations/` — D1 SQL migrations. Keep them additive (production data lives there).
+- `public/assets/` — images/video, served as static files.
+
+## How the quote form works (important)
+
+1. Browser validates (required date ≥ today, guest count ≥ 1, phone required if
+   "prefer a phone call" is ticked). Server re-validates the same rules (`quote.functions.ts`).
+2. The quote is **saved to D1 first** (`email_status = 'pending'`), then the notification
+   email is sent via Resend to smoothielab24@gmail.com. The customer always sees success
+   once it's saved.
+3. If the email fails, the row is marked `failed`; the cron (every 15 min, `wrangler.jsonc`
+   `triggers`) retries rows older than 2 min, up to 8 attempts.
+4. Sender is Resend's sandbox `onboarding@resend.dev`, which can only deliver to the Resend
+   account owner's inbox. To send from a real address, verify a domain in Resend and change
+   `FROM_ADDRESS` in `quotes.server.ts`.
+
+To see quotes: `npx wrangler d1 execute smoothie-lab-db --remote --command "SELECT * FROM quote_requests ORDER BY id DESC LIMIT 20"`
+
+## Conventions / gotchas
+
+- Code must be **SSR-safe**: no `window`/`document`/`localStorage` at module top level or
+  during render — only inside effects/handlers.
+- Fonts (Anton, Poppins) load via `<link>` tags in `__root.tsx`, NOT a CSS `@import`
+  (Vite's CSS bundling silently drops a nested Google Fonts `@import`).
+- Horizontal page padding uses `var(--section-px)` (48px desktop → 18px phone); keep using it.
+- Keep media small: hero video is ~1.2 MB (720p). Re-encode large media with ffmpeg before adding.
+  Cloudflare's static asset limit is 25 MiB per file.
+- Shopify product descriptions/prices come live from Shopify; drink customization options
+  (liquid base, sweetness, boosts) are hard-coded in `src/components/order/Order.tsx`.
+- `@cloudflare/workers-types` major version must match what `wrangler` expects (peer dep).

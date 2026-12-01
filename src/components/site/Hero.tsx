@@ -1,0 +1,82 @@
+import { Badge, Button } from "./ui";
+
+function scrollToId(id: string) {
+  if (typeof document === "undefined") return;
+  document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "smooth" });
+}
+
+function HeroMedia() {
+  return (
+    <div className="sl-hero-media">
+      <video
+        src="/assets/hero-video.mp4"
+        poster="/assets/hero-poster.jpg"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-label="Smoothie Lab live blending at an event"
+        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background:
+            "linear-gradient(180deg, rgba(14,61,36,0.35) 0%, rgba(14,61,36,0.05) 30%, rgba(14,61,36,0.55) 100%)",
+          pointerEvents: "none",
+        }}
+      />
+      <div style={{ position: "absolute", bottom: 20, left: "50%", transform: "translateX(-50%)" }}>
+        <Badge tone="gold">Watch us blend live</Badge>
+      </div>
+    </div>
+  );
+}
+
+export function Hero() {
+  return (
+    <section>
+      <HeroMedia />
+      <div
+        style={{
+          background: "var(--surface-canopy)",
+          backgroundImage: "url('/assets/jungle-leaf-texture-tile.png')",
+          backgroundSize: "cover",
+          backgroundBlendMode: "multiply",
+          padding: "56px var(--section-px) 64px",
+          textAlign: "center",
+          color: "var(--text-on-canopy)",
+        }}
+      >
+        <h1
+          className="smoothielab-wordmark"
+          style={{ fontSize: "clamp(40px, 7vw, 72px)", margin: "0 0 14px", lineHeight: 1.05 }}
+        >
+          Bring the lab to your event.
+        </h1>
+        <p
+          style={{
+            font: "400 19px var(--font-body)",
+            color: "var(--text-on-canopy-muted)",
+            maxWidth: 620,
+            margin: "0 auto 32px",
+            lineHeight: 1.6,
+          }}
+        >
+          From branded coconuts to on-site blending, we cater weddings, corporate events, and
+          festivals with fresh, real-fruit smoothies and juice — no syrups, no shortcuts.
+        </p>
+        <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
+          <Button variant="primary" size="lg" onClick={() => scrollToId("packages")}>
+            See Packages
+          </Button>
+          <Button variant="on-canopy" size="lg" onClick={() => scrollToId("quote-form")}>
+            Request a Quote
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}

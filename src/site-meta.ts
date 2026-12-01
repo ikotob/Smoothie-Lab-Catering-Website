@@ -1,0 +1,34 @@
+// Page titles/descriptions for search engines and link previews.
+// SITE_URL: set to the real domain once you have one (used for absolute
+// og:image / canonical URLs). Until then link previews use relative paths.
+export const SITE_URL = "";
+
+export const SITE_META = {
+  home: {
+    title: "Smoothie Catering for Events | Smoothie Lab",
+    description:
+      "Book fresh smoothie and juice catering for weddings, corporate events, festivals, and parties with live blending and custom-branded fruit.",
+  },
+  order: {
+    title: "Order Smoothies for Delivery | Smoothie Lab",
+    description:
+      "Customize and order freshly formulated Smoothie Lab drinks for local delivery, then complete secure payment through Shopify checkout.",
+  },
+};
+
+export function pageHead(page: keyof typeof SITE_META, path: string) {
+  const { title, description } = SITE_META[page];
+  const url = `${SITE_URL}${path}`;
+  return {
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:url", content: url },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+    ],
+    links: SITE_URL ? [{ rel: "canonical", href: url }] : [],
+  };
+}

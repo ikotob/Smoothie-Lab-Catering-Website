@@ -1,0 +1,486 @@
+/* Smoothie Lab — brand tokens, ported from the Claude Design system project
+   "Smoothie Lab Design System" (ui_kits/catering-website-v3). */
+
+/* Anton/Poppins are loaded via a <link rel="stylesheet"> in __root.tsx's
+   head(), NOT a CSS @import here — Vite inlines this file's content into the
+   merged app stylesheet, which pushes any @import here past position 0 in the
+   final bundle (invalid per spec), so the build silently strips it. A <link>
+   tag has no such ordering constraint. */
+
+:root {
+  /* ---- Base: Jungle Green (primary) ---- */
+  --green-900: #0e3d24;
+  --green-800: #124d2e;
+  --green-700: #185c38;
+  --green-600: #1f7245;
+  --green-500: #278d55;
+  --green-400: #3aab6e;
+  --green-300: #6ec99a;
+  --green-200: #aee3c6;
+  --green-100: #e2f6ea;
+
+  /* ---- Base: Solar Gradient (gold -> orange, the wordmark fill) ---- */
+  --gold-500: #f8de3a;
+  --gold-400: #fbe873;
+  --gold-300: #fdf1a8;
+  --orange-600: #c44f2e;
+  --orange-500: #eb4f3b;
+  --orange-400: #f37a4f;
+
+  /* ---- Base: Magenta (flask liquid) ---- */
+  --magenta-600: #c21456;
+  --magenta-500: #e52665;
+  --magenta-400: #e9617c;
+  --magenta-300: #f4a0b6;
+
+  /* ---- Base: Teal (tagline / flask glass accent) ---- */
+  --teal-600: #2c7d92;
+  --teal-500: #3f9db7;
+  --teal-400: #6dbdd1;
+  --teal-300: #badded;
+  --teal-100: #eaf7fb;
+
+  /* ---- Base: Neutrals ---- */
+  --brown-900: #3b2313;
+  --brown-700: #55371f;
+  --ink-900: #201a12;
+  --cream-100: #fdf9f0;
+  --cream-50: #fffdf8;
+
+  /* ================= Semantic aliases ================= */
+  --surface-canopy: var(--green-700);
+  --surface-canopy-deep: var(--green-900);
+  --surface-page: var(--cream-100);
+  --surface-card: #ffffff;
+  --surface-card-on-canopy: rgba(255, 253, 248, 0.06);
+
+  --text-body: var(--ink-900);
+  --text-muted: var(--brown-700);
+  --text-on-canopy: var(--cream-50);
+  --text-on-canopy-muted: var(--green-200);
+  --text-link: var(--teal-600);
+  --text-link-hover: var(--teal-500);
+
+  --brand-gradient: linear-gradient(180deg, var(--gold-500) 0%, var(--orange-500) 100%);
+  --brand-gradient-hover: linear-gradient(180deg, var(--gold-400) 0%, var(--orange-400) 100%);
+  --action-primary: var(--orange-500);
+  --action-primary-hover: var(--orange-400);
+  --action-primary-ink: var(--brown-900);
+  --action-secondary: var(--teal-500);
+  --action-secondary-hover: var(--teal-400);
+  --accent-magenta: var(--magenta-500);
+  --accent-magenta-hover: var(--magenta-400);
+
+  --outline-brand: var(--brown-900);
+  --border-subtle: rgba(59, 35, 19, 0.14);
+  --border-on-canopy: rgba(255, 253, 248, 0.18);
+
+  --focus-ring: var(--teal-500);
+
+  /* Typography */
+  --font-display: 'Anton', 'Arial Narrow Bold', sans-serif;
+  --font-body: 'Poppins', 'Helvetica Neue', sans-serif;
+
+  /* Named by size, not by HTML heading level — none of these map 1:1 to an
+     <h1>/<h2>/<h3> element (the page's real <h1> is the Anton wordmark
+     treatment, styled separately; these three size the section/card titles
+     that actually use them). */
+  --text-title-1: 700 40px/1.1 var(--font-body);
+  --text-title-2: 700 32px/1.1 var(--font-body);
+  --text-title-3: 600 24px/1.1 var(--font-body);
+  --text-body-font: 400 17px/1.55 var(--font-body);
+  --text-tagline: italic 800 20px/1 var(--font-body);
+
+  /* Spacing */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px;
+
+  /* Radius */
+  --radius-sm: 8px; --radius-md: 14px; --radius-lg: 22px; --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(59, 35, 19, 0.08), 0 1px 1px rgba(59, 35, 19, 0.06);
+  --shadow-md: 0 4px 12px rgba(59, 35, 19, 0.12), 0 2px 4px rgba(59, 35, 19, 0.08);
+  --shadow-lg: 0 12px 32px rgba(59, 35, 19, 0.16), 0 4px 10px rgba(59, 35, 19, 0.08);
+  --shadow-sticker: 0 6px 0 rgba(59, 35, 19, 0.9);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 360ms;
+}
+
+.smoothielab-wordmark {
+  font-family: var(--font-display);
+  font-style: normal;
+  text-transform: uppercase;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 2px var(--outline-brand);
+  paint-order: stroke fill;
+  letter-spacing: 0.01em;
+  display: inline-block;
+  transform: skewX(-10deg);
+}
+
+.smoothielab-tagline {
+  font: var(--text-tagline);
+  color: var(--action-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.smoothielab-site * {
+  box-sizing: border-box;
+}
+
+.smoothielab-site {
+  background: var(--surface-page);
+  font-family: var(--font-body);
+  color: var(--text-body);
+}
+
+.smoothielab-site a {
+  color: var(--text-link);
+}
+
+.smoothielab-site a:hover {
+  color: var(--text-link-hover);
+}
+
+/* ---- Page base + responsive layout ---- */
+html,
+body {
+  margin: 0;
+  background: var(--surface-page);
+}
+
+:root {
+  /* Horizontal page gutter used by every section; shrinks on phones. */
+  --section-px: 48px;
+  --section-py: 80px;
+  --quote-card-pad: 40px;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --section-px: 18px;
+    --section-py: 56px;
+    --quote-card-pad: 22px;
+  }
+}
+
+/* Two-column form rows collapse to one column on phones. */
+.sl-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 560px) {
+  .sl-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---- Header ---- */
+.sl-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px var(--section-px);
+  background: var(--surface-canopy);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 3px solid var(--outline-brand);
+}
+
+.sl-header-logo {
+  height: 52px;
+  display: block;
+}
+
+.sl-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+.sl-header-nav a,
+.sl-header-nav a:hover {
+  color: var(--text-on-canopy);
+  text-decoration: none;
+}
+
+.sl-header-nav a:hover {
+  opacity: 0.85;
+}
+
+.sl-header-nav .sl-header-order {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--text-on-canopy);
+}
+
+.sl-header-nav .sl-header-order[aria-current="page"] {
+  background: var(--text-on-canopy);
+  color: var(--surface-canopy);
+}
+
+/* Anchor targets clear the sticky header when scrolled to. */
+.smoothielab-site section[id] {
+  scroll-margin-top: 84px;
+}
+
+@media (max-width: 820px) {
+  .sl-hide-sm {
+    display: none;
+  }
+  .sl-header-nav {
+    gap: 16px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .sl-header {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .sl-header-logo {
+    height: 40px;
+  }
+  .sl-header-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ---- Order page ---- */
+.sl-order-hero {
+  background: var(--surface-canopy);
+  background-image: url("/assets/jungle-leaf-texture-tile.png");
+  background-size: cover;
+  background-blend-mode: multiply;
+  padding: 48px var(--section-px) 44px;
+  text-align: center;
+}
+
+.sl-order-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 32px;
+  align-items: start;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px var(--section-px) var(--section-py);
+}
+
+.sl-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 22px;
+}
+
+.sl-product-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: var(--surface-card);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transition:
+    transform var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard);
+}
+
+.sl-product-card:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--outline-brand);
+}
+
+.sl-product-card:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.sl-product-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+}
+
+.sl-product-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px 20px;
+}
+
+.sl-product-card-desc {
+  font: 400 14px/1.5 var(--font-body);
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sl-cart {
+  position: sticky;
+  top: 100px;
+  background: var(--surface-card);
+  border: 3px solid var(--outline-brand);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: 24px;
+  scroll-margin-top: 90px;
+}
+
+.sl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font: 600 14px var(--font-body);
+}
+
+.sl-link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--text-link);
+  font: 600 13px var(--font-body);
+  text-decoration: underline;
+}
+
+.sl-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 2px;
+  font: 700 15px var(--font-body);
+}
+
+.sl-qty > span {
+  min-width: 26px;
+  text-align: center;
+}
+
+.sl-qty button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: var(--green-100);
+  color: var(--green-700);
+  font: 800 16px var(--font-body);
+  cursor: pointer;
+}
+
+.sl-product-dialog {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 28px;
+}
+
+.sl-product-dialog-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border-subtle);
+}
+
+/* Floating "view order" shortcut — phones only, where the cart sits below the menu. */
+.sl-cart-jump {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .sl-order-layout {
+    grid-template-columns: 1fr;
+  }
+  .sl-cart {
+    position: static;
+  }
+  .sl-cart-jump {
+    display: block;
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    z-index: 20;
+    padding: 12px 22px;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--outline-brand);
+    background: var(--brand-gradient);
+    box-shadow: var(--shadow-sticker);
+    font: 700 15px var(--font-body);
+    white-space: nowrap;
+  }
+  .smoothielab-site .sl-cart-jump,
+  .smoothielab-site .sl-cart-jump:hover {
+    color: var(--brown-900);
+    text-decoration: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .sl-product-dialog {
+    grid-template-columns: 1fr;
+  }
+  .sl-product-dialog-img {
+    max-height: 220px;
+  }
+}
+
+/* ---- Hero video ---- */
+.sl-hero-media {
+  position: relative;
+  width: 100%;
+  height: 78vh;
+  min-height: 460px;
+  max-height: 760px;
+  overflow: hidden;
+  background: var(--green-900);
+}
+
+@media (max-width: 720px) {
+  /* Leave room for the headline above the fold on phones. */
+  .sl-hero-media {
+    height: 52vh;
+    min-height: 300px;
+  }
+}

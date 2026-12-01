@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "smoothie-lab-catering",
+  // Our Worker entry: wraps TanStack Start (security headers, error page, cron).
+  "main": "./src/server.ts",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // Quote requests are stored here. `database_id` is filled in after
+  // `wrangler d1 create smoothie-lab-db` (see CLAUDE.md → Deploying).
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "smoothie-lab-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Every 15 minutes: retry any quote notification emails that failed.
+  "triggers": { "crons": ["*/15 * * * *"] },
+
+  // Public, non-secret settings. Secrets (RESEND_API_KEY,
+  // SHOPIFY_STOREFRONT_TOKEN) are set with `wrangler secret put` in production
+  // and in .dev.vars locally — never committed.
+  "vars": {
+    "SHOPIFY_STORE_DOMAIN": ""
+  }
+}
