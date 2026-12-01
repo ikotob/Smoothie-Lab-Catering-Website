@@ -37,7 +37,7 @@ export const PACKAGES: PackageDef[] = [
     image: "/assets/full-experience.webp",
     imageAlt: "Fresh pineapple cups topped with colorful branded umbrellas",
     tag: "Premium",
-    title: "The Full Experience",
+    title: "The Fruit Experience",
     desc: "Our showpiece. Whole pineapples and mini watermelons carved and blended live in front of your guests, then served right back in the fruit.",
     features: [
       "Served in a whole pineapple or mini watermelon",
@@ -77,7 +77,7 @@ export const PACKAGES: PackageDef[] = [
     image: "/assets/bottle-drop-off.webp",
     imageAlt: "Bottled Smoothie Lab juices chilling on ice",
     tag: "Low-Lift",
-    title: "Bottle Drop-Off",
+    title: "Bottled Drop-Off",
     desc: "12oz labelled bottles of smoothies and cold-pressed juice, delivered chilled and ready to hand out. Our simplest, most affordable option.",
     features: [
       "Any juice or smoothie on the menu",

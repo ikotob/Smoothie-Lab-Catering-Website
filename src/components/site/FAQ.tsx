@@ -3,11 +3,15 @@ import * as React from "react";
 const FAQS = [
   {
     q: "How far in advance should we book?",
-    a: "We recommend booking at least 3-4 weeks out, especially for weekend weddings and the summer season. Bottle Drop-Off orders can often be arranged with less notice, so just ask.",
+    a: "We recommend booking at least 2 weeks ahead, especially for weekend weddings and the summer season. Bottled Drop-Off orders can often be arranged with less notice, so just ask.",
+  },
+  {
+    q: "How do the deposit and balance work?",
+    a: "A 50% deposit holds your date. The remaining 50% balance is due before your event, and we'll confirm the exact due date on your invoice. Prices are before HST.",
   },
   {
     q: "What is the minimum guest count?",
-    a: "The Full Experience has a 50-guest minimum. The Formula Bar can serve up to 300 guests. Bottle Drop-Off starts at 30 bottles, which makes it a great fit for meetings and offices.",
+    a: "The Fruit Experience has a 50-guest minimum. The Formula Bar can serve up to 300 guests. Bottled Drop-Off starts at 30 bottles, which makes it a great fit for meetings and offices.",
   },
   {
     q: "Do you travel outside the city?",
@@ -15,11 +19,11 @@ const FAQS = [
   },
   {
     q: "Can you add our logo or names?",
-    a: "Yes. The Full Experience offers optional custom toppers with your logo or names, and at the Formula Bar we can add your branded stickers to the cups. Send us your artwork after booking and we'll handle the rest.",
+    a: "Yes. The Fruit Experience offers optional custom toppers with your logo or names, and at the Formula Bar we can add your branded stickers to the cups. Send us your artwork after booking and we'll handle the rest.",
   },
   {
     q: "What do you need from us on-site?",
-    a: "For the Full Experience and Formula Bar, we just need a 10x10 ft space and access to power. Bottle Drop-Off needs nothing from you. We deliver the bottles chilled and ready to hand out, or add a host to serve and clean up.",
+    a: "For the Fruit Experience and Formula Bar, we just need a 10x10 ft space and access to power. Bottled Drop-Off needs nothing from you. We deliver the bottles chilled and ready to hand out, or add a host to serve and clean up.",
   },
 ];
 

@@ -12,7 +12,7 @@ export const SITE_META = {
   home: {
     title: "Smoothie Catering for Events | Smoothie Lab",
     description:
-      "Book fresh smoothie and juice catering for weddings, corporate events, festivals, and parties with live blending and custom-branded fruit.",
+      "Whole fruits carved and blended live, a staffed smoothie bar, or chilled bottles dropped off ready to serve. Real fruit and no refined sugar, for weddings, corporate events and private parties across the GTA.",
   },
   order: {
     title: "Order Smoothies for Delivery | Smoothie Lab",

@@ -6,6 +6,8 @@ import { Hero } from "../components/site/Hero";
 import { Packages } from "../components/site/Packages";
 import { Testimonials } from "../components/site/Testimonials";
 import { FAQ } from "../components/site/FAQ";
+import { Ingredients } from "../components/site/Ingredients";
+import { HowBooking } from "../components/site/HowBooking";
 import { QuoteForm, type QuotePrefill } from "../components/site/QuoteForm";
 import { Footer } from "../components/site/Footer";
 import { pageHead } from "../site-meta";
@@ -32,7 +34,9 @@ function Index() {
       <main>
       <Hero />
       <Packages onProceed={handleProceed} />
+      <Ingredients />
       <Testimonials />
+      <HowBooking />
       <FAQ />
       <QuoteForm prefill={prefill} />
       </main>

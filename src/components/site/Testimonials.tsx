@@ -14,7 +14,7 @@ const TESTIMONIALS = [
     role: "Corporate Summer Party",
   },
   {
-    quote: "Bottle drop-off was perfect for our office. No setup, and the juice was still ice-cold by lunch.",
+    quote: "Bottled drop-off was perfect for our office. No setup, and the juice was still ice-cold by lunch.",
     name: "Priya D.",
     role: "Office Event",
   },

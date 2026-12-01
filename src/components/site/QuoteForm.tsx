@@ -239,7 +239,7 @@ function validationMessage(err: unknown): string | null {
 }
 
 export function QuoteForm({ prefill }: { prefill: QuotePrefill }) {
-  const [pkg, setPkg] = React.useState("The Full Experience");
+  const [pkg, setPkg] = React.useState("The Fruit Experience");
   const [selections, setSelections] = React.useState<string[]>([]);
   const [customFlavorEnabled, setCustomFlavorEnabled] = React.useState<Record<string, boolean>>({});
   const [customFlavorText, setCustomFlavorText] = React.useState<Record<string, string>>({});
@@ -303,7 +303,7 @@ export function QuoteForm({ prefill }: { prefill: QuotePrefill }) {
   };
 
   // Switching to a different package drops the previous package's options,
-  // so a request never mixes e.g. Full Experience fruits with Blend Bar cups.
+  // so a request never mixes e.g. Fruit Experience fruits with Blend Bar cups.
   const selectPackage = (title: string) => {
     if (title !== pkg) clearPackageOptions();
     setPkg(title);
@@ -325,7 +325,7 @@ export function QuoteForm({ prefill }: { prefill: QuotePrefill }) {
 
   const resetForm = () => {
     clearPackageOptions();
-    setPkg("The Full Experience");
+    setPkg("The Fruit Experience");
     setFirstName("");
     setLastName("");
     setEmail("");
