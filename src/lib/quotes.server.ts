@@ -111,7 +111,7 @@ export async function retryUnsentQuoteEmails(): Promise<void> {
 async function deliver(q: QuoteRow): Promise<boolean> {
   const { RESEND_API_KEY } = bindings();
   if (!RESEND_API_KEY) {
-    console.error(`Quote #${q.id}: RESEND_API_KEY is not set — email not sent`);
+    console.error(`Quote #${q.id}: RESEND_API_KEY is not set, email not sent`);
     return false;
   }
 
@@ -173,7 +173,7 @@ async function deliver(q: QuoteRow): Promise<boolean> {
       from: FROM_ADDRESS,
       to: [NOTIFY_EMAIL],
       reply_to: q.email,
-      subject: `New catering request: ${name} — ${formatDate(q.event_date)}`,
+      subject: `New catering request: ${name}, ${formatDate(q.event_date)}`,
       text,
       html,
     }),

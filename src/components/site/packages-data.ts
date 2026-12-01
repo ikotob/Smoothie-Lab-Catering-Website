@@ -47,8 +47,8 @@ export const PACKAGES: PackageDef[] = [
     ],
     price: "From $1,070 · 50-guest minimum",
     steps: [
-      { type: "multi", prompt: "Which fruits would you like included?", options: ["Pineapple", "Watermelon", "Coconut"] },
-      { type: "single", prompt: "Umbrella & coconut branding?", options: ["Custom branded", "No branding"] },
+      { type: "multi", prompt: "Which fruits would you like included?", options: ["Pineapple", "Mini watermelon"] },
+      { type: "single", prompt: "Custom toppers with your logo or names?", options: ["Yes, add custom toppers", "No toppers"] },
     ],
   },
   {
@@ -72,12 +72,12 @@ export const PACKAGES: PackageDef[] = [
     ],
   },
   {
-    id: "coolers",
+    id: "bottle-drop-off",
     tone: "teal",
-    image: "/assets/grab-go-coolers.webp",
+    image: "/assets/bottle-drop-off.webp",
     imageAlt: "Bottled Smoothie Lab juices chilling on ice",
     tag: "Low-Lift",
-    title: "Grab & Go Coolers",
+    title: "Bottle Drop-Off",
     desc: "12oz labelled bottles of smoothies and cold-pressed juice, delivered chilled and ready to hand out. Our simplest, most affordable option.",
     features: [
       "Any juice or smoothie on the menu",

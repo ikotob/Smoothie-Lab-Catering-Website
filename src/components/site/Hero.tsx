@@ -66,7 +66,7 @@ export function Hero() {
             lineHeight: 1.6,
           }}
         >
-          Whole pineapples carved and blended live, a staffed smoothie bar, or chilled bottles
+          Whole fruits carved and blended live, a staffed smoothie bar, or chilled bottles
           dropped off ready to serve. Real fruit and no refined sugar, for weddings, corporate
           events and private parties across the GTA.
         </p>

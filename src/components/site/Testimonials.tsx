@@ -3,18 +3,18 @@ import { Card } from "./ui";
 const TESTIMONIALS = [
   {
     quote:
-      "The pineapple coring was the highlight of our reception — guests are still talking about the branded coconuts.",
+      "The pineapple carving was the highlight of our reception. Guests are still talking about it.",
     name: "Jenna R.",
     role: "Wedding, June 2026",
   },
   {
     quote:
-      "On-site blend bar kept the line moving and every smoothie was blended fresh in front of us. Great energy for a company picnic.",
+      "The Formula Bar kept the line moving and every smoothie was blended fresh in front of us. Great energy for a company picnic.",
     name: "Marcus T.",
     role: "Corporate Summer Party",
   },
   {
-    quote: "Grab & Go coolers were perfect for our office — no setup, and the juice was still ice-cold by lunch.",
+    quote: "Bottle drop-off was perfect for our office. No setup, and the juice was still ice-cold by lunch.",
     name: "Priya D.",
     role: "Office Event",
   },

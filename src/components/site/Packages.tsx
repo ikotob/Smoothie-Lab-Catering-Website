@@ -95,7 +95,7 @@ function PackageStepDialog({
     <Dialog
       open={open}
       onClose={onClose}
-      title={`${pkg.title} — Step ${stepIndex + 1} of ${steps.length}`}
+      title={`${pkg.title}: Step ${stepIndex + 1} of ${steps.length}`}
       footer={
         <>
           {stepIndex > 0 && (

@@ -36,7 +36,7 @@ export const submitQuoteRequest = createServerFn({ method: "POST" })
       id = await saveQuote(data);
     } catch (err) {
       // The customer sees an error (and our email address) — log why, loudly.
-      console.error("QUOTE NOT SAVED — database error", err, { email: data.email });
+      console.error("QUOTE NOT SAVED: database error", err, { email: data.email });
       throw err;
     }
     // Best effort; a failure is recorded and retried by the scheduled job.

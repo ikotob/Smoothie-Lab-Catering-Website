@@ -285,7 +285,7 @@ export function Dialog({
           &#10005;
         </button>
         {title && (
-          <h3 style={{ font: "var(--text-title-3)", margin: "0 0 12px", color: "var(--text-body)" }}>{title}</h3>
+          <h3 style={{ font: "var(--text-title-3)", margin: "0 0 12px", paddingRight: 40, color: "var(--text-body)" }}>{title}</h3>
         )}
         <div style={{ color: "var(--text-body)", font: "var(--text-body-font)" }}>{children}</div>
         {footer && (

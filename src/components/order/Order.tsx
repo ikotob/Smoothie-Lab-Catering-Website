@@ -39,7 +39,7 @@ export function OrderPage({ products }: { products: ShopProduct[] | null }) {
           {products === null && (
             <StatusMessage tone="error">Could not load the menu right now. Please try again later.</StatusMessage>
           )}
-          {products?.length === 0 && <StatusMessage>No drinks available right now — check back soon!</StatusMessage>}
+          {products?.length === 0 && <StatusMessage>No drinks available right now. Check back soon!</StatusMessage>}
           {products && products.length > 0 && (
             <div className="sl-menu-grid">
               {products.map((p) => (

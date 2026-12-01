@@ -3,23 +3,23 @@ import * as React from "react";
 const FAQS = [
   {
     q: "How far in advance should we book?",
-    a: "We recommend booking at least 3-4 weeks out, especially for weekend weddings and summer festival season. Smaller drop-off orders can often be arranged with less notice — just ask.",
+    a: "We recommend booking at least 3-4 weeks out, especially for weekend weddings and the summer season. Bottle Drop-Off orders can often be arranged with less notice, so just ask.",
   },
   {
     q: "What is the minimum guest count?",
-    a: "The Full Experience and Formula Bar packages are best for 40+ guests. Grab & Go Coolers have no minimum — great for small offices or gatherings.",
+    a: "The Full Experience has a 50-guest minimum. The Formula Bar can serve up to 300 guests. Bottle Drop-Off starts at 30 bottles, which makes it a great fit for meetings and offices.",
   },
   {
     q: "Do you travel outside the city?",
-    a: "We regularly cater within a 50-mile radius of our home market. Further out? Let us know your location on the quote form and we'll confirm availability and any travel fee.",
+    a: "We regularly cater within a 50 km radius, which covers the entire GTA. Further out? Let us know your location on the quote form and we'll confirm availability and any travel fee.",
   },
   {
-    q: "Can umbrellas and coconuts be branded with our logo?",
-    a: "Yes — custom branding is included in The Full Experience package. Send your logo and colors after booking and we'll handle production.",
+    q: "Can you add our logo or names?",
+    a: "Yes. The Full Experience offers optional custom toppers with your logo or names, and at the Formula Bar we can add your branded stickers to the cups. Send us your artwork after booking and we'll handle the rest.",
   },
   {
     q: "What do you need from us on-site?",
-    a: "For the Full Experience and Formula Bar, we just need a 10x10 ft space and access to power. Grab & Go Coolers need nothing from you — we drop off and pick up empty coolers after.",
+    a: "For the Full Experience and Formula Bar, we just need a 10x10 ft space and access to power. Bottle Drop-Off needs nothing from you. We deliver the bottles chilled and ready to hand out, or add a host to serve and clean up.",
   },
 ];
 
