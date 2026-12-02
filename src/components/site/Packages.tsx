@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Button, Badge, Dialog, Checkbox, Radio, Input } from "./ui";
-import { PACKAGES, type PackageDef } from "./packages-data";
+import { PACKAGES, CUSTOM_PREFIX, type PackageDef } from "./packages-data";
+import { OptionLabel, groupHeading } from "./menu-ui";
 
 function PackagePhoto({ pkg }: { pkg: PackageDef }) {
   return (
@@ -28,24 +29,24 @@ function PackageStepDialog({
   onContinue: (selections: string[]) => void;
 }) {
   const steps = pkg.steps;
+  const initialAnswers = () => steps.map((s) => (s.type === "multi" ? [] : s.options[0]));
   const [stepIndex, setStepIndex] = React.useState(0);
-  const [answers, setAnswers] = React.useState<(string | string[])[]>(() =>
-    steps.map((s) => (s.type === "multi" ? [] : s.options[0])),
-  );
-  const [customText, setCustomText] = React.useState("");
+  const [answers, setAnswers] = React.useState<(string | string[])[]>(initialAnswers);
+  // Free-text entry per step index (only multi steps with `customText`).
+  const [customText, setCustomText] = React.useState<Record<number, string>>({});
 
   React.useEffect(() => {
     if (!open) {
       setStepIndex(0);
-      setAnswers(steps.map((s) => (s.type === "multi" ? [] : s.options[0])));
-      setCustomText("");
+      setAnswers(initialAnswers());
+      setCustomText({});
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   const step = steps[stepIndex];
-  const isMulti = step.type === "multi";
   const selected = answers[stepIndex];
+  const stepCustom = (customText[stepIndex] ?? "").trim();
 
   const toggleMulti = (opt: string) => {
     setAnswers((prev) => {
@@ -64,18 +65,16 @@ function PackageStepDialog({
     });
   };
 
-  const showsCustomInput =
-    step.type === "multi" && step.allowCustomText && (selected as string[]).includes("Custom (request entry)");
-  const canContinue = isMulti
-    ? (selected as string[]).length > 0 && (!showsCustomInput || customText.trim().length > 0)
-    : !!selected;
+  const canContinue = step.type === "multi" ? (selected as string[]).length > 0 || stepCustom.length > 0 : !!selected;
   const isLastStep = stepIndex === steps.length - 1;
 
   const buildFinalSelections = () => {
     const flat: string[] = [];
-    answers.forEach((a) => {
+    answers.forEach((a, i) => {
       if (Array.isArray(a)) {
-        a.forEach((v) => flat.push(v === "Custom (request entry)" ? `Custom: ${customText.trim()}` : v));
+        flat.push(...a);
+        const custom = (customText[i] ?? "").trim();
+        if (custom) flat.push(`${CUSTOM_PREFIX}${custom}`);
       } else {
         flat.push(a);
       }
@@ -95,6 +94,7 @@ function PackageStepDialog({
     <Dialog
       open={open}
       onClose={onClose}
+      width={480}
       title={`${pkg.title}: Step ${stepIndex + 1} of ${steps.length}`}
       footer={
         <>
@@ -110,11 +110,38 @@ function PackageStepDialog({
       }
     >
       <p style={{ margin: "0 0 16px", font: "var(--text-body-font)", color: "var(--text-muted)" }}>{step.prompt}</p>
-      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        {step.options.map((opt) =>
-          isMulti ? (
-            <Checkbox key={opt} checked={(selected as string[]).includes(opt)} onChange={() => toggleMulti(opt)} label={opt} />
-          ) : (
+      {step.type === "multi" ? (
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          {step.groups.map((group, gi) => (
+            <div key={group.label ?? gi} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              {group.label && <div style={groupHeading}>{group.label}</div>}
+              {group.options.map((opt) => (
+                <Checkbox
+                  key={opt}
+                  checked={(selected as string[]).includes(opt)}
+                  onChange={() => toggleMulti(opt)}
+                  label={<OptionLabel name={opt} />}
+                />
+              ))}
+            </div>
+          ))}
+          {step.customText && (
+            <div style={{ display: "flex", flexDirection: "column", gap: 6, marginTop: 4 }}>
+              <label htmlFor={`custom-${pkg.id}-${stepIndex}`} style={{ font: "600 14px var(--font-body)", color: "var(--text-body)" }}>
+                {step.customText.label}
+              </label>
+              <Input
+                id={`custom-${pkg.id}-${stepIndex}`}
+                placeholder={step.customText.placeholder}
+                value={customText[stepIndex] ?? ""}
+                onChange={(e) => setCustomText((prev) => ({ ...prev, [stepIndex]: e.target.value }))}
+              />
+            </div>
+          )}
+        </div>
+      ) : (
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          {step.options.map((opt) => (
             <Radio
               key={opt}
               name={`step-${pkg.id}-${stepIndex}`}
@@ -122,14 +149,9 @@ function PackageStepDialog({
               onChange={() => setSingle(opt)}
               label={opt}
             />
-          ),
-        )}
-        {showsCustomInput && (
-          <div style={{ marginTop: 4 }}>
-            <Input placeholder="Tell us the flavor you'd like" value={customText} onChange={(e) => setCustomText(e.target.value)} />
-          </div>
-        )}
-      </div>
+          ))}
+        </div>
+      )}
     </Dialog>
   );
 }
@@ -220,6 +242,8 @@ export function Packages({ onProceed }: { onProceed: (title: string, selections:
           color: "var(--text-muted)",
         }}
       >
+        Every package includes setup, cleanup and ingredient &amp; allergen sheets. Packages can be combined.
+        <br />
         Prices before HST. Final quote depends on guest count, venue and date.
       </p>
     </section>

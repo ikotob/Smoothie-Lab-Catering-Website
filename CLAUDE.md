@@ -43,6 +43,12 @@ React 19 + TanStack Start (server-rendered) + Vite, deployed as one Cloudflare W
 - `src/components/site/` — homepage sections + `ui.tsx` (design-system primitives:
   Button, Badge, Dialog, Checkbox, Radio, Input, TextArea, Tag).
   `packages-data.ts` is the single catalog used by both the package dialogs and the quote form.
+  `menu-data.ts` is the drink menu (smoothies, cold-pressed juices, fruits + ingredients and
+  nut-free/gluten-free flags), from the owner's Catering_Menu.pdf. It feeds the "Our menu"
+  section, the package pop-ups and the quote form. Edit drinks there only. Free-text requests
+  are saved in selections as "Custom: ...". Single-fruit juices are intentionally NOT listed
+  (owner's choice; customers type them in). No phone numbers on the site (owner's choice), so
+  don't publish the menu PDF, which contains them.
 - `src/components/order/` — Order page (menu, drink builder dialog, cart panel) + `useCart` (localStorage).
 - `src/lib/api/*.functions.ts` — TanStack server functions called from the browser (zod-validated).
 - `src/lib/*.server.ts` — server-only logic: `quotes.server.ts` (D1 + Resend email + retry),

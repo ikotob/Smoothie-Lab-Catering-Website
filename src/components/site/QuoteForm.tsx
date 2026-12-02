@@ -1,7 +1,8 @@
 import * as React from "react";
 import { Input, Checkbox, Radio, Button, Tag, TextArea } from "./ui";
 import { submitQuoteRequest } from "../../lib/api/quote.functions";
-import { PACKAGE_OPTION_GROUPS, NOT_SURE_OPTION, CUSTOM_FLAVOR_OPTION, type Step } from "./packages-data";
+import { PACKAGE_OPTION_GROUPS, NOT_SURE_OPTION, CUSTOM_PREFIX, type Step } from "./packages-data";
+import { OptionLabel, groupHeading } from "./menu-ui";
 import { CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from "../../site-meta";
 
 const PACKAGE_GROUPS = [...PACKAGE_OPTION_GROUPS, { id: "not-sure", title: NOT_SURE_OPTION, steps: [] as Step[] }];
@@ -47,20 +48,16 @@ function PackageDropdown({
   selections,
   onToggleMulti,
   onSelectSingle,
-  customFlavorEnabled,
-  customFlavorText,
-  onToggleCustomFlavor,
-  onCustomFlavorTextChange,
+  customText,
+  onCustomTextChange,
 }: {
   pkg: string;
   onSelectPackage: (title: string) => void;
   selections: string[];
   onToggleMulti: (option: string) => void;
   onSelectSingle: (stepOptions: string[], option: string) => void;
-  customFlavorEnabled: Record<string, boolean>;
-  customFlavorText: Record<string, string>;
-  onToggleCustomFlavor: (pkgId: string) => void;
-  onCustomFlavorTextChange: (pkgId: string, text: string) => void;
+  customText: string;
+  onCustomTextChange: (text: string) => void;
 }) {
   const [open, setOpen] = React.useState(false);
   const [expandedId, setExpandedId] = React.useState<string | null>(
@@ -71,7 +68,12 @@ function PackageDropdown({
     <div style={{ position: "relative" }}>
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          // Opening: expand whichever package is currently chosen (it may have
+          // been set from a package pop-up since this dropdown first rendered).
+          if (!open) setExpandedId(PACKAGE_GROUPS.find((g) => g.title === pkg)?.id ?? null);
+          setOpen(!open);
+        }}
         style={{
           width: "100%",
           boxSizing: "border-box",
@@ -163,41 +165,37 @@ function PackageDropdown({
                       {group.steps.map((step, stepIdx) => (
                         <div key={stepIdx}>
                           <div style={stepLabel}>{step.prompt}</div>
-                          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                            {step.options.map((opt) => {
-                              const isCustomFlavorRow = step.type === "multi" && step.allowCustomText && opt === CUSTOM_FLAVOR_OPTION;
-                              if (isCustomFlavorRow) {
-                                const enabled = customFlavorEnabled[group.id] ?? false;
-                                return (
-                                  <div key={opt}>
+                          {step.type === "multi" ? (
+                            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                              {step.groups.map((g, gi) => (
+                                <div key={g.label ?? gi} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                                  {g.label && <div style={groupHeading}>{g.label}</div>}
+                                  {g.options.map((opt) => (
                                     <Checkbox
-                                      checked={enabled}
-                                      onChange={() => onToggleCustomFlavor(group.id)}
-                                      label="Custom flavor (type below)"
+                                      key={opt}
+                                      checked={selections.includes(opt)}
+                                      onChange={() => onToggleMulti(opt)}
+                                      label={<OptionLabel name={opt} />}
                                     />
-                                    {enabled && (
-                                      <div style={{ marginTop: 8 }}>
-                                        <Input
-                                          placeholder="Tell us the flavor you'd like"
-                                          value={customFlavorText[group.id] ?? ""}
-                                          onChange={(e) => onCustomFlavorTextChange(group.id, e.target.value)}
-                                        />
-                                      </div>
-                                    )}
-                                  </div>
-                                );
-                              }
-                              if (step.type === "multi") {
-                                return (
-                                  <Checkbox
-                                    key={opt}
-                                    checked={selections.includes(opt)}
-                                    onChange={() => onToggleMulti(opt)}
-                                    label={opt}
+                                  ))}
+                                </div>
+                              ))}
+                              {step.customText && isSelected && (
+                                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                                  <span style={{ font: "600 13px var(--font-body)", color: "var(--text-body)" }}>
+                                    {step.customText.label}
+                                  </span>
+                                  <Input
+                                    placeholder={step.customText.placeholder}
+                                    value={customText}
+                                    onChange={(e) => onCustomTextChange(e.target.value)}
                                   />
-                                );
-                              }
-                              return (
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                              {step.options.map((opt) => (
                                 <Radio
                                   key={opt}
                                   name={`${group.id}-step-${stepIdx}`}
@@ -205,9 +203,9 @@ function PackageDropdown({
                                   onChange={() => onSelectSingle(step.options, opt)}
                                   label={opt}
                                 />
-                              );
-                            })}
-                          </div>
+                              ))}
+                            </div>
+                          )}
                         </div>
                       ))}
                     </div>
@@ -242,8 +240,7 @@ function validationMessage(err: unknown): string | null {
 export function QuoteForm({ prefill }: { prefill: QuotePrefill }) {
   const [pkg, setPkg] = React.useState("The Fruit Experience");
   const [selections, setSelections] = React.useState<string[]>([]);
-  const [customFlavorEnabled, setCustomFlavorEnabled] = React.useState<Record<string, boolean>>({});
-  const [customFlavorText, setCustomFlavorText] = React.useState<Record<string, string>>({});
+  const [customText, setCustomText] = React.useState("");
   const [firstName, setFirstName] = React.useState("");
   const [lastName, setLastName] = React.useState("");
   const [email, setEmail] = React.useState("");
@@ -260,12 +257,8 @@ export function QuoteForm({ prefill }: { prefill: QuotePrefill }) {
     if (prefill && prefill.packageName) {
       setPkg(prefill.packageName);
       setSelections(prefill.selections || []);
-      const customEntry = (prefill.selections || []).find((s) => s.startsWith("Custom: "));
-      const group = PACKAGE_GROUPS.find((g) => g.title === prefill.packageName);
-      if (customEntry && group) {
-        setCustomFlavorEnabled((prev) => ({ ...prev, [group.id]: true }));
-        setCustomFlavorText((prev) => ({ ...prev, [group.id]: customEntry.slice("Custom: ".length) }));
-      }
+      const customEntry = (prefill.selections || []).find((s) => s.startsWith(CUSTOM_PREFIX));
+      setCustomText(customEntry ? customEntry.slice(CUSTOM_PREFIX.length) : "");
     }
   }, [prefill]);
 
@@ -279,28 +272,19 @@ export function QuoteForm({ prefill }: { prefill: QuotePrefill }) {
   const selectSingleStepOption = (stepOptions: string[], option: string) =>
     setSelections((prev) => [...prev.filter((x) => !stepOptions.includes(x)), option]);
 
-  const toggleCustomFlavor = (pkgId: string) => {
-    const nowEnabled = !customFlavorEnabled[pkgId];
-    setCustomFlavorEnabled((prev) => ({ ...prev, [pkgId]: nowEnabled }));
-    if (!nowEnabled) {
-      setCustomFlavorText((prev) => ({ ...prev, [pkgId]: "" }));
-      setSelections((prev) => prev.filter((s) => !s.startsWith("Custom: ")));
-    }
-  };
-
-  const setCustomFlavorTextFor = (pkgId: string, text: string) => {
-    setCustomFlavorText((prev) => ({ ...prev, [pkgId]: text }));
+  // Free-text request (e.g. a single-fruit juice), stored in selections as "Custom: ...".
+  const updateCustomText = (text: string) => {
+    setCustomText(text);
     setSelections((prev) => {
-      const withoutCustom = prev.filter((s) => !s.startsWith("Custom: "));
+      const withoutCustom = prev.filter((s) => !s.startsWith(CUSTOM_PREFIX));
       const trimmed = text.trim();
-      return trimmed ? [...withoutCustom, `Custom: ${trimmed}`] : withoutCustom;
+      return trimmed ? [...withoutCustom, `${CUSTOM_PREFIX}${trimmed}`] : withoutCustom;
     });
   };
 
   const clearPackageOptions = () => {
     setSelections([]);
-    setCustomFlavorEnabled({});
-    setCustomFlavorText({});
+    setCustomText("");
   };
 
   // Switching to a different package drops the previous package's options,
@@ -511,10 +495,8 @@ export function QuoteForm({ prefill }: { prefill: QuotePrefill }) {
                 selections={selections}
                 onToggleMulti={toggleMultiOption}
                 onSelectSingle={selectSingleStepOption}
-                customFlavorEnabled={customFlavorEnabled}
-                customFlavorText={customFlavorText}
-                onToggleCustomFlavor={toggleCustomFlavor}
-                onCustomFlavorTextChange={setCustomFlavorTextFor}
+                customText={customText}
+                onCustomTextChange={updateCustomText}
               />
             </div>
             <div style={field}>

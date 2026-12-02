@@ -5,7 +5,6 @@ const NEVER = [
   "Artificial syrups",
   "Artificial colours",
   "Artificial flavours",
-  "Preservatives",
 ];
 
 function Cross() {
@@ -36,7 +35,6 @@ export function Ingredients() {
             listStyle: "none",
             padding: 0,
             margin: "0 auto 40px",
-            maxWidth: 700,
             display: "flex",
             flexWrap: "wrap",
             justifyContent: "center",
@@ -94,9 +92,9 @@ export function Ingredients() {
             </div>
           </div>
           <div style={{ borderRadius: "var(--radius-lg)", background: "var(--cream-50)", color: "var(--text-body)", padding: "20px 22px" }}>
-            <div style={{ font: "700 17px var(--font-body)", color: "var(--green-700)", marginBottom: 4 }}>Nut-free options</div>
+            <div style={{ font: "700 17px var(--font-body)", color: "var(--green-700)", marginBottom: 4 }}>Nut-free and gluten-free options</div>
             <div style={{ font: "400 15px/1.5 var(--font-body)", color: "var(--text-muted)" }}>
-              Let us know about allergies on your quote request and we'll plan around them.
+              Some recipes contain almond, peanut or oats. Look for the NF and GF markers on the menu, and tell us about allergies on your quote request.
             </div>
           </div>
         </div>

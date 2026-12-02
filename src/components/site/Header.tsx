@@ -45,6 +45,9 @@ export function Header() {
         <a href="/#packages" onClick={sectionLink("packages")}>
           Packages
         </a>
+        <a href="/#menu" onClick={sectionLink("menu")}>
+          Menu
+        </a>
         <a href="/#testimonials" onClick={sectionLink("testimonials")}>
           Reviews
         </a>

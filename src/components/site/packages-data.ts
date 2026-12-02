@@ -1,20 +1,27 @@
-// Shared package catalog — used by both the Packages section (the full
+// Shared package catalog: used by both the Packages section (the
 // step-by-step customization dialog) and the QuoteForm's nested package
-// dropdown, so the two never drift out of sync.
+// dropdown, so the two never drift out of sync. Drink names come from
+// menu-data.ts.
 
-export const FLAVOR_OPTIONS = [
-  "Mango",
-  "Strawberry Banana",
-  "Matcha",
-  "Salted Almond Butter",
-  "Avocado Date",
-  "Custom (request entry)",
-];
+import { SMOOTHIES, JUICES, FRUITS, names } from "./menu-data";
+
 export const CUP_OPTIONS = ["Smoothie Lab branded cups", "Customer branded cups (sticker)"];
 
+/** A labelled block of checkboxes inside a multi-select step. */
+export type OptionGroup = { label?: string; options: string[] };
+
 export type Step =
-  | { type: "multi"; prompt: string; options: string[]; allowCustomText?: boolean }
+  | {
+      type: "multi";
+      prompt: string;
+      groups: OptionGroup[];
+      /** Optional free-text box shown under the checkboxes (saved as "Custom: ..."). */
+      customText?: { label: string; placeholder: string };
+    }
   | { type: "single"; prompt: string; options: string[] };
+
+/** Prefix for free-text entries in a quote's selections. */
+export const CUSTOM_PREFIX = "Custom: ";
 
 export type PackageDef = {
   id: string;
@@ -47,7 +54,7 @@ export const PACKAGES: PackageDef[] = [
     ],
     price: "From $1,070 · 50-guest minimum",
     steps: [
-      { type: "multi", prompt: "Which fruits would you like included?", options: ["Pineapple", "Mini watermelon"] },
+      { type: "multi", prompt: "Which fruits would you like included?", groups: [{ options: names(FRUITS) }] },
       { type: "single", prompt: "Custom toppers with your logo or names?", options: ["Yes, add custom toppers", "No toppers"] },
     ],
   },
@@ -67,7 +74,12 @@ export const PACKAGES: PackageDef[] = [
     ],
     price: "From $650 · up to 300 guests",
     steps: [
-      { type: "multi", prompt: "Which flavors would you like?", options: FLAVOR_OPTIONS, allowCustomText: true },
+      {
+        type: "multi",
+        prompt: "Which smoothies would you like?",
+        groups: [{ options: names(SMOOTHIES) }],
+        customText: { label: "Have another flavour in mind? (optional)", placeholder: "Tell us what you'd like" },
+      },
       { type: "single", prompt: "Which cups should we use?", options: CUP_OPTIONS },
     ],
   },
@@ -87,7 +99,18 @@ export const PACKAGES: PackageDef[] = [
     ],
     price: "From $8.25/bottle · 30-bottle minimum",
     steps: [
-      { type: "multi", prompt: "Which flavors would you like?", options: FLAVOR_OPTIONS, allowCustomText: true },
+      {
+        type: "multi",
+        prompt: "Which drinks would you like?",
+        groups: [
+          { label: "Smoothies", options: names(SMOOTHIES) },
+          { label: "Cold-pressed juices", options: names(JUICES) },
+        ],
+        customText: {
+          label: "Want a single-fruit juice or something else? (optional)",
+          placeholder: "e.g. orange, watermelon, pineapple",
+        },
+      },
       { type: "single", prompt: "Which cups/bottles should we use?", options: CUP_OPTIONS },
     ],
   },
@@ -104,4 +127,3 @@ export const PACKAGE_OPTION_GROUPS = PACKAGES.map((pkg) => ({
 }));
 
 export const NOT_SURE_OPTION = "Not sure yet";
-export const CUSTOM_FLAVOR_OPTION = "Custom (request entry)";

@@ -531,3 +531,16 @@ body {
     min-height: 300px;
   }
 }
+
+/* ---- Menu section: two columns, one on phones ---- */
+.sl-menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 56px;
+}
+
+@media (max-width: 760px) {
+  .sl-menu-grid {
+    grid-template-columns: 1fr;
+  }
+}

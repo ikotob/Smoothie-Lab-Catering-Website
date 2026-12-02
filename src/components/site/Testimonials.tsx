@@ -22,7 +22,7 @@ const TESTIMONIALS = [
 
 export function Testimonials() {
   return (
-    <section id="testimonials" style={{ padding: "var(--section-py) var(--section-px)", background: "var(--green-100)" }}>
+    <section id="testimonials" style={{ padding: "var(--section-py) var(--section-px)", background: "var(--surface-page)" }}>
       <div style={{ textAlign: "center", marginBottom: 44 }}>
         <h2 style={{ font: "var(--text-title-1)", color: "var(--text-body)", margin: "0 0 8px" }}>From the field</h2>
         <p style={{ font: "var(--text-body-font)", color: "var(--text-muted)", margin: 0 }}>
