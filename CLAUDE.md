@@ -7,8 +7,8 @@ when one is added, also set `SITE_URL` in `src/site-meta.ts`).
 
 History: originally two separate builds. The design came from a Higgsfield build;
 the features (Order page / Shopify cart, stricter quote form, HTML email) came from a
-Replit build. Both were merged here on the `cloudflare-site` branch (Dec 2026). The old
-Replit code is still on `main`'s history, untouched.
+Replit build. Both were merged here (Dec 2026) and `main` is now the Cloudflare site. The old
+Replit code is still in git history (up to commit 755adab).
 
 ## Commands
 
