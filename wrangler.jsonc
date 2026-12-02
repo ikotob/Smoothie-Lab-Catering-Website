@@ -1,13 +1,13 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "smoothie-lab-catering",
+  "name": "catering",
   // Our Worker entry: wraps TanStack Start (security headers, error page, cron).
   "main": "./src/server.ts",
   "compatibility_date": "2025-09-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
 
-  // Live at https://smoothie-lab-catering.smoothie-lab-catering.workers.dev
+  // Live at https://catering.smoothielab.workers.dev
   // (until a custom domain is added). No per-version public preview URLs.
   "workers_dev": true,
   "preview_urls": false,

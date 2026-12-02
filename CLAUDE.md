@@ -2,7 +2,7 @@
 
 Marketing + ordering site for Smoothie Lab Catering (smoothie/juice event catering).
 Hosted on **Cloudflare Workers** (free plan), database is **Cloudflare D1**.
-Live: https://smoothie-lab-catering.smoothie-lab-catering.workers.dev (no custom domain yet;
+Live: https://catering.smoothielab.workers.dev (no custom domain yet;
 when one is added, also set `SITE_URL` in `src/site-meta.ts`).
 
 History: originally two separate builds. The design came from a Higgsfield build;
